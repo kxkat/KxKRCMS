@@ -1,6 +1,6 @@
 {
-    "name": "kxkcms",
-    "short_name": "kxkcms",
+    "name": "kxkrcms",
+    "short_name": "kxkrcms",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

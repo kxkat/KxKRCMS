@@ -1,4 +1,6 @@
-# kxkcms
+# kxkrcms
+
+## KxKat's Radio Channel Management System
 
 A new Flutter project.
 
