@@ -1,24 +1,38 @@
 
+import 'channel_extension.dart';
+
+/// The mode of the channel
 enum ChannelMode {
   FM,
   NFM,
-  AM,
-  DMR,
 }
 
+/// A Channel contains all the data needed for the channel on the radio.
 class Channel {
+  /// The ID for the channel in the master list
   int id;
+  /// The name/display name of the channel
   String name;
+  /// The recieve frequency for the channel
   String rxFreq;
+  /// The transmit frequency for the channel
   String txFreq;
+  /// The mode for the channel
   ChannelMode mode;
+  /// Any squelch signal to use for recieving
   String rxSqlSig;
+  /// The squeltch signal to transmit
   String txSqlSig;
+  /// The power output for the channel
   double power;
+  /// Whether transmit is enabled or not
   bool txEnable;
+  /// Additional comments
   String comment;
+  /// Extensions to be used for DMR, APRS, etc... depending on support
+  List<ChannelExtension> extensions;
 
-  Channel({
+  new({
     required this.id,
     required this.name,
     required this.rxFreq,
@@ -29,7 +43,9 @@ class Channel {
     required this.power,
     required this.txEnable,
     required this.comment,
-  });
+    List<ChannelExtension>? extensions,
+  }) : extensions = extensions ?? [];
 }
 
+/// The master list of channels
 List<Channel> channelList = [];

@@ -2,18 +2,31 @@
 
 ## KxKat's Radio Channel Management System
 
-A new Flutter project.
+A zone based system for organizing ham radio channels.
 
-## Getting Started
+This system provides a way to manage and organize radio channels. You are then
+able to export the channels in a CSV file compatable with your radio system, IE
+Chirp, of Digital CPS. The CSV files can then be imported into the radios
+programming software and uploaded to the radio.
 
-This project is a starting point for a Flutter application.
+### Supported Radios
 
-A few resources to get you started if this is your first Flutter project:
+- [ ] Analog Chirp compatable radios
+- [ ] Digital radios
+    - [ ] Anytone
+        - [ ] AT 890
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Structure
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The app contains a master list of all channels. Zones can be created and
+channels can be added to zones. Zones can then be added to radios. A radio can
+be exported to CSV files.
+
+## Developer Notes
+
+This will be a web app. Data should be stored in the IndexedDB database. I need
+to find out how to handle this.
+
+Timeline... ish
+- [ ] Add analog chirp compatable
+- [ ] add analog option for AT 890
