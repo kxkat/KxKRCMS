@@ -1,16 +1,16 @@
 
+import 'dart:convert';
+
 import 'channel_extension.dart';
 
 /// The mode of the channel
 enum ChannelMode {
-  FM,
-  NFM,
+  fm,
+  nfm,
 }
 
 /// A Channel contains all the data needed for the channel on the radio.
 class Channel {
-  /// The ID for the channel in the master list
-  int id;
   /// The name/display name of the channel
   String name;
   /// The receive frequency for the channel
@@ -34,7 +34,6 @@ class Channel {
 
   /// Constructor
   new({
-    required this.id,
     required this.name,
     required this.rxFreq,
     required this.txFreq,
@@ -46,6 +45,22 @@ class Channel {
     required this.comment,
     List<ChannelExtension>? extensions,
   }) : extensions = extensions ?? [];
+
+  /// Returns a json encodable object
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'rxFreq': rxFreq,
+      'txFreq': txFreq,
+      'mode': mode.name,
+      'rxSqlSig': rxSqlSig,
+      'txSqlSig': txSqlSig,
+      'power': power,
+      'txEnable': txEnable,
+      'comment': comment,
+      'extensions': [for (var e in extensions) e.toJson()]
+    };
+  }
 
   @override
   bool operator ==(Object other) {
