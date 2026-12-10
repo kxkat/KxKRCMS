@@ -13,7 +13,7 @@ class Channel {
   int id;
   /// The name/display name of the channel
   String name;
-  /// The recieve frequency for the channel
+  /// The receive frequency for the channel
   String rxFreq;
   /// The transmit frequency for the channel
   String txFreq;
@@ -32,6 +32,7 @@ class Channel {
   /// Extensions to be used for DMR, APRS, etc... depending on support
   List<ChannelExtension> extensions;
 
+  /// Constructor
   new({
     required this.id,
     required this.name,
@@ -45,7 +46,17 @@ class Channel {
     required this.comment,
     List<ChannelExtension>? extensions,
   }) : extensions = extensions ?? [];
+
+  @override
+  bool operator ==(Object other) {
+    if (other.runtimeType != Channel) return false;
+    Channel otherChannel = other as Channel;
+    return otherChannel.name == name && otherChannel.rxFreq == rxFreq;
+  }
+
+  @override
+  int get hashCode => (name + rxFreq).hashCode;
+
 }
 
-/// The master list of channels
-List<Channel> channelList = [];
+
