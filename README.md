@@ -1,5 +1,9 @@
 # kxkrcms
 
+AI Policy: Code is NOT written by AI. I may use AI to generate comments. If I
+use AI, I am using a self hosted model that I am running on my machine, not in a
+datacenter.
+
 ## KxKat's Radio Channel Management System
 
 A zone based system for organizing ham radio channels.
