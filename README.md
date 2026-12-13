@@ -24,7 +24,11 @@ programming software and uploaded to the radio.
 
 The app contains a master list of all channels. Zones can be created and
 channels can be added to zones. Zones can then be added to radios. A radio can
-be exported to CSV files.
+be exported to CSV files. Radios are based off radio templates. A template is
+equivalent to a specific model radio, containing info about the capabilities.
+The actual radio has a template with its capabilities for then also contains its
+zones/channels. This allows for a template "Baofeng UV5R" to be used for both
+"Search and Rescue HT" radios as well as "Civil Air Patrol HT" radios.
 
 ## Developer Notes
 
