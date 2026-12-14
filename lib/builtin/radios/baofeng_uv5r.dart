@@ -1,8 +1,8 @@
-import '../../models/channel.dart';
+import '/builtin/radios/chirp_export_interface.dart';
+import '/models/channel.dart';
+import '/models/radio.dart';
 
-import '../../models/radio.dart';
-
-class BaofengUV5R extends Radio {
+class BaofengUV5R extends ChirpExportInterface {
   BaofengUV5R({
     required super.name,
     required super.zones,
@@ -14,8 +14,8 @@ class BaofengUV5R extends Radio {
       RadioTemplateFrequencies(low: "400.00000", high: "520.00000", modes: [ChannelMode.nfm, ChannelMode.fm])
     ],
     powerLevels: [
-      RadioTemplatePowerLevel(name: "Low", power: "1.0w"),
-      RadioTemplatePowerLevel(name: "High", power: "5.0w"),
+      RadioTemplatePowerLevel(name: "Low", power: "1.0"),
+      RadioTemplatePowerLevel(name: "High", power: "5.0"),
     ],
     usePowerLevelName: true,
   );

@@ -7,6 +7,19 @@ enum ChannelMode {
   nfm,
 }
 
+enum SqlSignalType {
+  ctcss,
+  dcs,
+  color,
+}
+
+class SqlSignal {
+  SqlSignalType type;
+  String value;
+
+  new({required this.type, required this.value});
+}
+
 /// A Channel contains all the data needed for the channel on the radio.
 class Channel {
   /// The name/display name of the channel
@@ -18,9 +31,9 @@ class Channel {
   /// The mode for the channel
   ChannelMode mode;
   /// Any squelch signal to use for recieving
-  String rxSqlSig;
+  SqlSignal? rxSqlSig;
   /// The squeltch signal to transmit
-  String txSqlSig;
+  SqlSignal? txSqlSig;
   /// The power output for the channel
   double power;
   /// Whether transmit is enabled or not

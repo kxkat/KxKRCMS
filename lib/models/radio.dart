@@ -1,6 +1,8 @@
-import 'dart:async';
+
+import '../utility/export.dart';
 
 import 'channel.dart';
+import 'zone.dart';
 
 class RadioTemplateFrequencies {
   String low;
@@ -52,5 +54,5 @@ abstract class Radio {
     required this.zones,
   });
 
-  bool export(){ return false; }
+  List<ExportableContent> exportFiles(){ return []; }
 }
