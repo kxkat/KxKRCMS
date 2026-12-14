@@ -1,6 +1,4 @@
 
-import 'dart:convert';
-
 import 'channel_extension.dart';
 
 /// The mode of the channel

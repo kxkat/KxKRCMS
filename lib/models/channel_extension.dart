@@ -3,5 +3,5 @@
 /// channels. For example, the DMR extension adds DMR specific settings to
 /// DMR channels.
 abstract class ChannelExtension {
-  Object toJson();
+  Map<String, dynamic> toJson();
 }

@@ -1,6 +1,6 @@
 import '../models/channel.dart';
 
-String exportToChirpCSV() {
+bool exportToFile() {
   // TODO
-  return '';
+  return false;
 }
