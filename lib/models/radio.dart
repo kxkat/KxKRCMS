@@ -1,12 +1,15 @@
-
 import '../utility/export.dart';
 
 import 'channel.dart';
 import 'zone.dart';
 
+/// Represents a frequency range and associated channel modes for a radio.
 class RadioTemplateFrequencies {
+  /// The lower frequency bound.
   String low;
+  /// The upper frequency bound.
   String high;
+  /// The list of available modes for these frequencies.
   List<ChannelMode> modes;
 
   new({
@@ -16,8 +19,11 @@ class RadioTemplateFrequencies {
   });
 }
 
+/// Represents a power level setting for a radio.
 class RadioTemplatePowerLevel {
+  /// The display name of the power level (e.g., "High", "Low").
   String name;
+  /// The actual power value.
   String power;
 
   new ({
@@ -55,4 +61,10 @@ abstract class Radio {
   });
 
   List<ExportableContent> exportFiles(){ return []; }
+
+  List<Channel?> validateChannels() {
+    // TODO validate channels against bands/modes/etc...
+    return [];
+  }
 }
+

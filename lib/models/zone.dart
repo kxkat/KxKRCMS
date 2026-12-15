@@ -1,4 +1,6 @@
 
+import 'package:kxkrcms/models/global_channel_list.dart';
+
 import 'channel.dart';
 
 /// Zones are used to organize channels into groups
@@ -26,4 +28,28 @@ class Zone {
     channels.add(channel);
     return true;
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'channels': [ for (Channel c in channels) GlobalChannelList.get().getChannelIndex(c) ]
+    };
+  }
+
+  factory Zone.fromJson(Map<String, dynamic> json) {
+    return Zone(
+      name: json['name'],
+      channels: json['channels'],
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (other.runtimeType != Zone) return false;
+    Zone otherZone = other as Zone;
+    return otherZone.name == name;
+  }
+
+  @override
+  int get hashCode => (name).hashCode;
 }

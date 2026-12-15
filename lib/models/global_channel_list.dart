@@ -1,78 +1,46 @@
 import 'channel.dart';
 
-/// A node in the global channel list
-class GlobalListNode {
-  /// The previous node
-  GlobalListNode? prev;
-  /// The next node
-  GlobalListNode? next;
-  /// The channel contained in this node
-  Channel channel;
-
-  new({
-    required this.prev,
-    required this.next,
-    required this.channel,
-  });
-
-  bool delete() {
-    if (prev != null) prev!.next = next;
-    if (next != null) next!.prev = prev;
-    // TODO remove from zones as well!!
-    return true;
-  }
-}
-
-/// The list (linked) of all channels
+/// A class representing a collection of [Channel] objects.
+///
+/// This class provides a wrapper around a list of channels, offering
+/// methods to manage the collection, such as deleting a channel.
 class GlobalChannelList {
-  GlobalListNode? first;
-  int length = 0;
 
-  new({
-    required this.first,
-    required this.length,
-  });
+  static GlobalChannelList? _globalChannelList;
 
-  bool delete(GlobalListNode node) {
-    if (first == node) first = node.next;
-    return node.delete();
+  static GlobalChannelList get() {
+    _globalChannelList ??= GlobalChannelList(channelList: []);
+    return _globalChannelList!;
   }
 
+  /// The list of all channels.
+  List<Channel> channelList;
+
+  /// Creates a [GlobalChannelList] instance.
+  new({required this.channelList});
+
+  /// Removes a specific [channel] from the list.
+  void delete(Channel channel) {
+    channelList.remove(channel);
+  }
+
+  int getChannelIndex(Channel channel) {
+    if (!channelList.contains(channel)) return -1;
+    return channelList.indexOf(channel);
+  }
+
+  /// Factory constructor to create a [GlobalChannelList] from a JSON list.
   factory GlobalChannelList.fromJson(List<dynamic> json) {
-    // Variables to create instance
-    GlobalListNode? f;
-    GlobalListNode? pnode;
-    int l = 0;
-
-    // For every node in the list from json
-    for (dynamic cj in json) {
-      Channel ch = Channel.fromJson(cj);
-      GlobalListNode node = GlobalListNode(prev: null, next: null, channel: cj);
-      // If f is null, set this as the first node.
-      f ??= node;
-      // If there is a previous node, set its next to this node.
-      if (pnode != null)  pnode.next = node;
-      // Set the nodes previous pointer
-      node.prev = pnode;
-      // Update the previous node
-      pnode = node;
-      // Update length
-      l++;
+    List<Channel> cl = [];
+    for (Map<String, dynamic> cm in json) {
+      cl.add(Channel.fromJson(cm));
     }
-
-    return GlobalChannelList(first: f, length: l);
+    return GlobalChannelList(channelList: cl);
   }
 
+  /// Converts the list of channels into a JSON-compatible list of maps.
   List<dynamic> toJson() {
-    if (first == null) return [];
-    List<Object> list = [];
-    GlobalListNode? n = first;
-    while (n != null) {
-      list.add(n.channel.toJson());
-      n = n.next;
-    }
-    return list;
+    return [ for (Channel c in channelList) c.toJson() ];
   }
 }
-
 

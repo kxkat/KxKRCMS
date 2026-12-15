@@ -73,6 +73,21 @@ class Channel {
     };
   }
 
+  /// Creates a [Channel] instance from a JSON map.
+  factory Channel.fromJson(Map<String, dynamic> json) {
+    return Channel(
+      name: json['name'],
+      rxFreq: json['rxFreq'],
+      txFreq: json['txFreq'],
+      mode: json['mode'],
+      rxSqlSig: json['rxSqlSig'],
+      txSqlSig: json['txSqlSig'],
+      power: json['power'],
+      txEnable: json['txEnable'],
+      comment: json['comment'],
+    );
+  }
+
   @override
   bool operator ==(Object other) {
     if (other.runtimeType != Channel) return false;
