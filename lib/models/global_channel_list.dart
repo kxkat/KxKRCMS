@@ -1,3 +1,5 @@
+import 'package:kxkrcms/builtin/channels/test_channel_list.dart';
+
 import 'channel.dart';
 
 /// A class representing a collection of [Channel] objects.
@@ -9,7 +11,8 @@ class GlobalChannelList {
   static GlobalChannelList? _globalChannelList;
 
   static GlobalChannelList get() {
-    _globalChannelList ??= GlobalChannelList(channelList: []);
+    // _globalChannelList ??= GlobalChannelList(channelList: []);
+    _globalChannelList ??= GlobalChannelList(channelList: testGlobalChannelList);
     return _globalChannelList!;
   }
 
