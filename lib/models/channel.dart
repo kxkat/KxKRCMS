@@ -63,7 +63,9 @@ class Channel {
     required this.txEnable,
     required this.comment,
     List<ChannelExtension>? extensions,
-  }) : extensions = extensions ?? [];
+  }) : extensions = extensions ?? [] {
+    if (name.length > 7) name = name.substring(0, 8);
+  }
 
   /// Returns a JSON-encodable map of the channel data.
   Map<String, dynamic> toJson() {
