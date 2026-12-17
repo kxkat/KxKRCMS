@@ -1,27 +1,30 @@
-
 import 'package:kxkrcms/models/global_channel_list.dart';
 
 import 'channel.dart';
 
-/// Zones are used to organize channels into groups
+/// [Zone] is used to organize [Channel]s into groups.
 class Zone {
+  /// The maximum number of channels allowed in a zone.
   /// Yes, there is a reason this is set to 24. When exported to a chirp
-  /// compatable radio (no actual zones) zones will be 25 channel wide sections
+  /// compatible radio (no actual zones) zones will be 25 channel wide sections
   /// in the radio. The first channel in the section is the name of the zone.
   static int maxSize = 24;
 
-  /// Name of the zone
+  /// Name of the zone.
   String name;
-  /// The channels in the zone
+  /// The list of channels in the zone.
   List<Channel> channels;
 
-  /// Constructor
+  /// Constructor for a [Zone].
   Zone({
     required this.name,
     required this.channels,
   });
 
-  /// Add a channel into the zone
+  /// Adds a [Channel] into the zone.
+  ///
+  /// Returns `true` if the channel was added successfully, `false` if
+  /// the zone is full or the channel already exists.
   bool addChannel(Channel channel) {
     if (channels.length > maxSize) return false;
     if (channels.contains(channel)) return false;
@@ -29,6 +32,7 @@ class Zone {
     return true;
   }
 
+  /// Returns a JSON-encodable map of the zone data.
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -36,6 +40,7 @@ class Zone {
     };
   }
 
+  /// Creates a [Zone] instance from a JSON map.
   factory Zone.fromJson(Map<String, dynamic> json) {
     return Zone(
       name: json['name'],
@@ -43,6 +48,7 @@ class Zone {
     );
   }
 
+  /// Checks if this zone is equal to another zone based on the name.
   @override
   bool operator ==(Object other) {
     if (other.runtimeType != Zone) return false;
@@ -50,6 +56,7 @@ class Zone {
     return otherZone.name == name;
   }
 
+  /// Returns the hash code for the zone based on its name.
   @override
   int get hashCode => (name).hashCode;
 }

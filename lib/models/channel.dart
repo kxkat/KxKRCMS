@@ -1,50 +1,58 @@
-
 import 'channel_extension.dart';
 
-/// The mode of the channel
+/// The mode of the channel.
 enum ChannelMode {
+  /// Frequency Modulation.
   fm,
+  /// Narrowband Frequency Modulation.
   nfm,
 }
 
+/// The type of Squelch signal.
 enum SqlSignalType {
+  /// Continuous Tone-Coded Squelch System.
   ctcss,
+  /// Digital Coded Squelch.
   dcs,
+  /// Color code.
   color,
 }
 
+/// Represents a Squelch signal.
 class SqlSignal {
+  /// The type of squelch signal.
   SqlSignalType type;
+  /// The value of the squelch signal.
   String value;
 
-  new({required this.type, required this.value});
+  SqlSignal({required this.type, required this.value});
 }
 
-/// A Channel contains all the data needed for the channel on the radio.
+/// A [Channel] contains all the data needed for the channel on the radio.
 class Channel {
-  /// The name/display name of the channel
+  /// The name/display name of the channel.
   String name;
-  /// The receive frequency for the channel
+  /// The receive frequency for the channel.
   String rxFreq;
-  /// The transmit frequency for the channel
+  /// The transmit frequency for the channel.
   String txFreq;
-  /// The mode for the channel
+  /// The mode for the channel.
   ChannelMode mode;
-  /// Any squelch signal to use for recieving
+  /// Any squelch signal to use for receiving.
   SqlSignal? rxSqlSig;
-  /// The squeltch signal to transmit
+  /// The squelch signal to transmit.
   SqlSignal? txSqlSig;
-  /// The power output for the channel
+  /// The power output for the channel.
   double power;
-  /// Whether transmit is enabled or not
+  /// Whether transmit is enabled or not.
   bool txEnable;
-  /// Additional comments
+  /// Additional comments.
   String comment;
-  /// Extensions to be used for DMR, APRS, etc... depending on support
+  /// Extensions to be used for DMR, APRS, etc... depending on support.
   List<ChannelExtension> extensions;
 
-  /// Constructor
-  new({
+  /// Constructor for a [Channel].
+  Channel({
     required this.name,
     required this.rxFreq,
     required this.txFreq,
@@ -57,7 +65,7 @@ class Channel {
     List<ChannelExtension>? extensions,
   }) : extensions = extensions ?? [];
 
-  /// Returns a json encodable object
+  /// Returns a JSON-encodable map of the channel data.
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -88,6 +96,7 @@ class Channel {
     );
   }
 
+  /// Checks if this channel is equal to another channel based on name and RX frequency.
   @override
   bool operator ==(Object other) {
     if (other.runtimeType != Channel) return false;
@@ -95,9 +104,9 @@ class Channel {
     return otherChannel.name == name && otherChannel.rxFreq == rxFreq;
   }
 
+  /// Returns the hash code for the channel.
   @override
   int get hashCode => (name + rxFreq).hashCode;
 
 }
-
 

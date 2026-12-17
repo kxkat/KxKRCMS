@@ -85,10 +85,10 @@ packages:
     dependency: transitive
     description:
       name: dev_build
-      sha256: "75f28e268bd8d3c3bffddb931e83ffd2193dde01ef481fd6b1ba4131ef0bef15"
+      sha256: "9d880ee3284f485761ca36e16f3a3a63d38fc1952dd3014a02085a21ac88bad8"
       url: "https://pub.dev"
     source: hosted
-    version: "1.2.2+3"
+    version: "1.2.3"
   fake_async:
     dependency: transitive
     description:
@@ -127,10 +127,18 @@ packages:
     source: hosted
     version: "6.0.0"
   flutter_localizations:
-    dependency: transitive
+    dependency: "direct main"
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_markdown:
+    dependency: transitive
+    description:
+      name: flutter_markdown
+      sha256: "08fb8315236099ff8e90cb87bb2b935e0a724a3af1623000a9cec930468e0f27"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.7.7+1"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -156,26 +164,35 @@ packages:
     dependency: transitive
     description:
       name: http
-      sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+      sha256: "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.0"
+    version: "1.7.0"
   http_parser:
     dependency: transitive
     description:
       name: http_parser
-      sha256: "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+      sha256: "4cd9cbf928bc9317e66a752acb5a2bc04b35a69d3297526d6e754eca29b672be"
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.2"
+    version: "4.1.3"
   intl:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: intl
       sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
       url: "https://pub.dev"
     source: hosted
     version: "0.20.3"
+  kittkatflutterlibrary:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: main
+      resolved-ref: c21875d633ac66e0a13d9ba91bd25be3b0044e26
+      url: "https://github.com/kxkat/kittkatflutterlibrary.git"
+    source: git
+    version: "0.1.0"
   leak_tracker:
     dependency: transitive
     description:
@@ -224,6 +241,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.3.0"
+  markdown:
+    dependency: transitive
+    description:
+      name: markdown
+      sha256: da4d5fb01371422ff394014df98687f37f6c1378ee7bbee858050bd3edb222f5
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.4.0"
   matcher:
     dependency: transitive
     description:
@@ -244,10 +269,10 @@ packages:
     dependency: "direct main"
     description:
       name: material_ui
-      sha256: a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7
+      sha256: "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626"
       url: "https://pub.dev"
     source: hosted
-    version: "1.13.0"
+    version: "1.14.0"
   meta:
     dependency: transitive
     description:
@@ -264,6 +289,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.19.6"
+  nested:
+    dependency: transitive
+    description:
+      name: nested
+      sha256: "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   path:
     dependency: transitive
     description:
@@ -300,10 +333,18 @@ packages:
     dependency: transitive
     description:
       name: process_run
-      sha256: "13781dde220748c8b0669a834978c93dfeabbcf68a22845a5f66b3e2f81d921a"
+      sha256: "560990d2c280e2a6a73fb2523073c336ec525eb499543af11feeb945c7a669c6"
       url: "https://pub.dev"
     source: hosted
-    version: "1.4.4+2"
+    version: "1.4.4+3"
+  provider:
+    dependency: transitive
+    description:
+      name: provider
+      sha256: "5dbf77c164cf7730079b62deafe5b9c7f34a800fa2f6c50e60f4a3e5c0feee92"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.1.6"
   pub_semver:
     dependency: transitive
     description:
@@ -337,18 +378,18 @@ packages:
     dependency: transitive
     description:
       name: sqflite_common
-      sha256: "35a65713b6695fbc5f3596921c8af1dfe767942c96b6c5c80a739b16a10d47eb"
+      sha256: e0911e08f2acf12e55bbb411f8a79c2592fa8d27bbb5cd55163ecd80f7644162
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.17"
+    version: "2.5.18+1"
   sqflite_common_ffi:
     dependency: transitive
     description:
       name: sqflite_common_ffi
-      sha256: "9aad7a63bb8de6fe4c1e5367e8dcd8dfc89d491f44a526edf8e58a5a1fb1feed"
+      sha256: "6cab7807a0fc5b254ed294477bed122c726cb006ad80a5f726bc9dda6e4f7d9d"
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.7"
+    version: "2.4.8"
   sqflite_common_ffi_web:
     dependency: "direct main"
     description:
@@ -393,10 +434,10 @@ packages:
     dependency: transitive
     description:
       name: synchronized
-      sha256: "3f8b360310b57da8e8e01834f2a8d79568d55f0b14c2b150553830750692e03f"
+      sha256: "3a36b5dba31187941b52b68e13311f0d8c1b638b2864af50eaf2f91d249d072a"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.1+2"
+    version: "3.6.1+3"
   term_glyph:
     dependency: transitive
     description:
@@ -425,10 +466,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.3"
+    version: "2.4.4"
   vm_service:
     dependency: transitive
     description:

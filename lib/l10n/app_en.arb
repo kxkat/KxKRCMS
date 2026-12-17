@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "title": "KxKRCMS",
+  "btnManageView": "Manage System",
+  "btnManageChannels": "Manage Channels",
+  "btnManageZones": "Manage Zones",
+  "btnManageRadios": "Manage Radios",
+
+  "helloWorld": "Hello World!",
+  "@helloWorld": {
+    "description": "The conventional newborn programmer greeting"
+  }
+}
