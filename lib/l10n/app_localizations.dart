@@ -121,6 +121,12 @@ abstract class AppLocalizations {
   /// **'Manage Radios'**
   String get btnManageRadios;
 
+  /// No description provided for @pptNone.
+  ///
+  /// In en, this message translates to:
+  /// **'NONE'**
+  String get pptNone;
+
   /// The conventional newborn programmer greeting
   ///
   /// In en, this message translates to:

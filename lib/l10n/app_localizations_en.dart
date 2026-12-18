@@ -25,5 +25,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btnManageRadios => 'Manage Radios';
 
   @override
+  String get pptNone => 'NONE';
+
+  @override
   String get helloWorld => 'Hello World!';
 }

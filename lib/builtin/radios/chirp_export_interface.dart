@@ -24,7 +24,7 @@ abstract class ChirpExportInterface extends Radio {
         txSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "455"),
         power: 0.1,
         txEnable: false,
-        comment: z.name
+        note: z.name
       ));
 
       int zChannelCount = 0;
@@ -97,7 +97,7 @@ abstract class ChirpExportInterface extends Radio {
       String power = "${c.power}W";
 
       // Append the formatted CSV line for this channel
-      out += "$channelID,${c.name},${c.rxFreq},$duplexChar,$offset,$tone,$rToneFreq,$cToneFreq,$dtcsCode,$dtcsPolarity,$rxDtcsCode,$crossMode,${c.mode.name.toUpperCase()},$tstep,$skip,$power,${c.comment},,,,\n";
+      out += "$channelID,${c.name},${c.rxFreq},$duplexChar,$offset,$tone,$rToneFreq,$cToneFreq,$dtcsCode,$dtcsPolarity,$rxDtcsCode,$crossMode,${c.mode.name.toUpperCase()},$tstep,$skip,$power,${c.note},,,,\n";
     }
 
     // Return in a way where the UI can handle the file download

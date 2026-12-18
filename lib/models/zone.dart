@@ -14,11 +14,14 @@ class Zone {
   String name;
   /// The list of channels in the zone.
   List<Channel> channels;
+  /// Description for the zone
+  String note;
 
   /// Constructor for a [Zone].
   Zone({
     required this.name,
     required this.channels,
+    required this.note,
   });
 
   /// Adds a [Channel] into the zone.
@@ -36,7 +39,8 @@ class Zone {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
-      'channels': [ for (Channel c in channels) GlobalChannelList.get().getChannelIndex(c) ]
+      'channels': [ for (Channel c in channels) GlobalChannelList.get().getChannelIndex(c) ],
+      'note': note
     };
   }
 
@@ -45,6 +49,7 @@ class Zone {
     return Zone(
       name: json['name'],
       channels: json['channels'],
+      note: json['note']
     );
   }
 

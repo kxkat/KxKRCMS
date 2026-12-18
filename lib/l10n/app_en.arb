@@ -5,6 +5,7 @@
   "btnManageChannels": "Manage Channels",
   "btnManageZones": "Manage Zones",
   "btnManageRadios": "Manage Radios",
+  "pptNone": "NONE",
 
   "helloWorld": "Hello World!",
   "@helloWorld": {

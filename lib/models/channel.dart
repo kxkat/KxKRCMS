@@ -6,6 +6,9 @@ enum ChannelMode {
   fm,
   /// Narrowband Frequency Modulation.
   nfm,
+  am,
+  usb,
+  lsb,
 }
 
 /// The type of Squelch signal.
@@ -47,7 +50,7 @@ class Channel {
   /// Whether transmit is enabled or not.
   bool txEnable;
   /// Additional comments.
-  String comment;
+  String note;
   /// Extensions to be used for DMR, APRS, etc... depending on support.
   List<ChannelExtension> extensions;
 
@@ -61,7 +64,7 @@ class Channel {
     required this.txSqlSig,
     required this.power,
     required this.txEnable,
-    required this.comment,
+    required this.note,
     List<ChannelExtension>? extensions,
   }) : extensions = extensions ?? [] {
     if (name.length > 7) name = name.substring(0, 8);
@@ -78,7 +81,7 @@ class Channel {
       'txSqlSig': txSqlSig,
       'power': power,
       'txEnable': txEnable,
-      'comment': comment,
+      'note': note,
       'extensions': [for (var e in extensions) e.toJson()]
     };
   }
@@ -94,7 +97,7 @@ class Channel {
       txSqlSig: json['txSqlSig'],
       power: json['power'],
       txEnable: json['txEnable'],
-      comment: json['comment'],
+      note: json['note'],
     );
   }
 

@@ -1,3 +1,5 @@
+import 'package:kxkrcms/builtin/zones/test_zone_list.dart';
+
 import '/models/zone.dart';
 
 /// A class representing a collection of [Channel] objects.
@@ -9,7 +11,8 @@ class GlobalZoneList {
   static GlobalZoneList? _globalZoneList;
 
   static GlobalZoneList get() {
-    _globalZoneList ??= GlobalZoneList(zoneList: []);
+    // _globalZoneList ??= GlobalZoneList(zoneList: []);
+    _globalZoneList ??= GlobalZoneList(zoneList: testGlobalZoneList);
     return _globalZoneList!;
   }
 
@@ -22,6 +25,12 @@ class GlobalZoneList {
   /// Removes a specific [zone] from the list.
   void delete(Zone zone) {
     zoneList.remove(zone);
+  }
+
+
+  int getZoneIndex(Zone channel) {
+    if (!zoneList.contains(channel)) return -1;
+    return zoneList.indexOf(channel);
   }
 
   /// Factory constructor to create a [GlobalZoneList] from a JSON list.

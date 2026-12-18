@@ -1,6 +1,7 @@
 
+import 'package:kxkrcms/l10n/app_localizations.dart';
+import 'package:kxkrcms/widgets/table_widget.dart';
 import 'package:material_ui/material_ui.dart';
-import '/widgets/channel_list_widget.dart';
 import '/models/channel.dart';
 import '/models/global_channel_list.dart';
 
@@ -13,29 +14,39 @@ class GlobalChannelListWidget extends StatefulWidget {
 
 class _GlobalChannelList extends State<GlobalChannelListWidget> {
 
-  Widget rowWidget(Widget child) {
-    return Container(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        border: Border(
-        right: BorderSide(
-          color: Theme.of(context).colorScheme.primary,
-          width: 1,
-        ),
-        left: BorderSide(
-          color: Theme.of(context).colorScheme.primary,
-          width: 1,
-        ),
-        ),
-      ),
-    child: child);
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      for (Channel c in GlobalChannelList.get().channelList) rowWidget(ChannelListWidget(channel: c))
-    ]);
+    List<String> header = [
+      "ID",
+      "NAME",
+      "RX FREQ",
+      "TX FREQ",
+      "MODE",
+      "RX SQL",
+      "TX SQL",
+      "TX?",
+      "COMMENT",
+    ]; // TODO
+    List<int> flex = [1, 2, 2, 2, 1, 2, 2, 1, 4];
+    List<List<String>> tableItems = [];
+    for (Channel c in GlobalChannelList.get().channelList) {
+      tableItems.add([
+        (GlobalChannelList.get().getChannelIndex(c) + 1).toString(),
+        c.name,
+        c.rxFreq,
+        c.txFreq,
+        c.mode.name.toUpperCase(),
+        c.rxSqlSig == null
+          ? AppLocalizations.of(context)!.pptNone
+          : "${c.rxSqlSig!.type.name.toUpperCase()}-${c.rxSqlSig!.value}",
+        c.txSqlSig == null
+          ? AppLocalizations.of(context)!.pptNone
+          : "${c.txSqlSig!.type.name.toUpperCase()}-${c.txSqlSig!.value}",
+        c.txEnable ? "Y" : "N", // TODO
+        c.note,
+      ]);
+    }
+
+    return TableWidget(tableItems: tableItems, header: header, flex: flex);
   }
 }

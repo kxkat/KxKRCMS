@@ -1,6 +1,7 @@
 import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/widgets/global_channel_list_widget.dart';
+import 'package:kxkrcms/widgets/global_zone_list_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Represents the different types of views available in the management interface.
@@ -52,16 +53,20 @@ class _ManagementPageState extends State<ManagementPage> {
           mainAxisSize: .min,
           children: [
             TabBar(
-            tabs: [
-              Tab(icon: Text(AppLocalizations.of(context)!.btnManageChannels)),
-              Tab(icon: Text(AppLocalizations.of(context)!.btnManageZones)),
-              Tab(icon: Text(AppLocalizations.of(context)!.btnManageRadios)),
-            ]),
+              indicatorSize: .tab,
+              indicatorColor: Theme.of(context).cardColor,
+              indicatorWeight: 2,
+              tabs: [
+                Tab(icon: Text(AppLocalizations.of(context)!.btnManageChannels)),
+                Tab(icon: Text(AppLocalizations.of(context)!.btnManageZones)),
+                Tab(icon: Text(AppLocalizations.of(context)!.btnManageRadios)),
+              ]
+            ),
             Expanded(child: TabBarView(
               physics: const NeverScrollableScrollPhysics(),
               children: [
                 GlobalChannelListWidget(),
-                Text("b"),
+                GlobalZoneListWidget(),
                 Text("tabc"),
               ]
             ))
