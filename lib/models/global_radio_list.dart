@@ -1,8 +1,6 @@
 import 'package:kxkrcms/builtin/radios/test_global_radio_list.dart';
 import 'package:kxkrcms/models/radio_unit.dart';
 
-import '/models/zone.dart';
-
 /// A class representing a collection of [Channel] objects.
 ///
 /// This class provides a wrapper around a list of channels, offering

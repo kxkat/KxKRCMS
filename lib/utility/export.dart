@@ -1,4 +1,3 @@
-import '../models/channel.dart';
 
 class ExportableContent {
   String name;

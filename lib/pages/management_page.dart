@@ -29,18 +29,6 @@ class ManagementPage extends StatefulWidget {
 
 /// The state for the [ManagementPage] widget.
 class _ManagementPageState extends State<ManagementPage> {
-  /// The currently active management view.
-  ManagementViewType _viewType = ManagementViewType.channel;
-
-  /// Switches the current active view and updates the UI.
-  ///
-  /// [viewType] is the new view to display.
-  void switchView(ManagementViewType viewType) {
-    setState(() {
-      _viewType = viewType;
-    });
-  }
-
   /// Builds the widget tree for the [ManagementPage].
   @override
   Widget build(BuildContext context) {

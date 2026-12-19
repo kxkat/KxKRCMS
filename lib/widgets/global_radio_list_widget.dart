@@ -1,12 +1,8 @@
 
-import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/models/global_radio_list.dart';
-import 'package:kxkrcms/models/radio_type.dart';
 import 'package:kxkrcms/models/radio_unit.dart';
 import 'package:kxkrcms/widgets/table_widget.dart';
 import 'package:material_ui/material_ui.dart';
-import '/models/channel.dart';
-import '/models/global_channel_list.dart';
 
 class GlobalRadioListWidget extends StatefulWidget {
   const GlobalRadioListWidget({super.key});
