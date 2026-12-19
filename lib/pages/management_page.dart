@@ -2,6 +2,7 @@ import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/widgets/global_channel_list_widget.dart';
 import 'package:kxkrcms/widgets/global_zone_list_widget.dart';
+import 'package:kxkrcms/widgets/global_radio_list_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Represents the different types of views available in the management interface.
@@ -67,7 +68,7 @@ class _ManagementPageState extends State<ManagementPage> {
               children: [
                 GlobalChannelListWidget(),
                 GlobalZoneListWidget(),
-                Text("tabc"),
+                GlobalRadioListWidget(),
               ]
             ))
           ],

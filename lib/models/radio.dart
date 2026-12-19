@@ -33,7 +33,7 @@ class RadioTemplatePowerLevel {
 }
 
 /// A template holding settings for specific models of radios
-abstract class Radio {
+abstract class RadioTemplate {
   /// The name of the template/model.
   String name;
   /// The number of channels in the radio
