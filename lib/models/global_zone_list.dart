@@ -1,4 +1,4 @@
-import 'package:kxkrcms/builtin/zones/test_zone_list.dart';
+import 'package:kxkrcms/builtin/zones/test_global_zone_list.dart';
 
 import '/models/zone.dart';
 

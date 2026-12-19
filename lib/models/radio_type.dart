@@ -33,7 +33,7 @@ class RadioTemplatePowerLevel {
 }
 
 /// A template holding settings for specific models of radios
-abstract class RadioTemplate {
+abstract class RadioType {
   /// The name of the template/model.
   String name;
   /// The number of channels in the radio
@@ -46,25 +46,22 @@ abstract class RadioTemplate {
   List<RadioTemplatePowerLevel> powerLevels;
   /// Whether to use power names or actual power
   bool usePowerLevelName;
-  /// Zones
-  List<Zone> zones;
+  /// An empty invalid channel
+  Channel emptyChannel;
 
   /// Constructor
-  new({
+  RadioType({
     required this.name,
     required this.numOfChannels,
     required this.channelStartsAtZero,
     required this.frequencies,
     required this.powerLevels,
     required this.usePowerLevelName,
-    required this.zones,
+    required this.emptyChannel,
   });
 
-  List<ExportableContent> exportFiles(){ return []; }
+  List<ExportableContent> exportFiles(List<Zone> zones){ return []; }
 
-  List<Channel?> validateChannels() {
-    // TODO validate channels against bands/modes/etc...
-    return [];
-  }
+  Channel? validateChannel(Channel c) { return null; }
 }
 

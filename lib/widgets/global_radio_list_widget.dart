@@ -1,7 +1,8 @@
 
 import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/models/global_radio_list.dart';
-import 'package:kxkrcms/models/radio.dart';
+import 'package:kxkrcms/models/radio_type.dart';
+import 'package:kxkrcms/models/radio_unit.dart';
 import 'package:kxkrcms/widgets/table_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import '/models/channel.dart';
@@ -27,13 +28,13 @@ class _GlobalRadioList extends State<GlobalRadioListWidget> {
     ];// TODO
     List<int> flex = [1, 2, 2, 1, 4];
     List<List<String>> tableItems = [];
-    for (Radio r in GlobalRadioList.get().radioList) {
+    for (RadioUnit r in GlobalRadioList.get().radioList) {
       tableItems.add([
         (GlobalRadioList.get().getRadioIndex(r) + 1).toString(),
         r.name,
-        r.type,
+        r.type.name,
         "${r.zones.length} / ${r.maxZones}",
-        z.note,
+        r.note,
       ]);
     }
 

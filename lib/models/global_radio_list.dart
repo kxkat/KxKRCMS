@@ -1,4 +1,5 @@
-import 'package:kxkrcms/builtin/zones/test_radio_list.dart';
+import 'package:kxkrcms/builtin/radios/test_global_radio_list.dart';
+import 'package:kxkrcms/models/radio_unit.dart';
 
 import '/models/zone.dart';
 
@@ -17,34 +18,34 @@ class GlobalRadioList {
   }
 
   /// The list of all channels.
-  List<Radio> radioList;
+  List<RadioUnit> radioList;
 
   /// Creates a [GlobalRadioList] instance.
   new({required this.radioList});
 
   /// Removes a specific [zone] from the list.
-  void delete(Radio zone) {
+  void delete(RadioUnit zone) {
     radioList.remove(zone);
   }
 
 
-  int getRadioIndex(Radio channel) {
+  int getRadioIndex(RadioUnit channel) {
     if (!radioList.contains(channel)) return -1;
     return radioList.indexOf(channel);
   }
 
   /// Factory constructor to create a [GlobalRadioList] from a JSON list.
   factory GlobalRadioList.fromJson(List<dynamic> json) {
-    List<Radio> rl = [];
+    List<RadioUnit> rl = [];
     for (Map<String, dynamic> rm in json) {
-      rl.add(Radio.fromJson(rm));
+      rl.add(RadioUnit.fromJson(rm));
     }
     return GlobalRadioList(radioList: rl);
   }
 
   /// Converts the list of channels into a JSON-compatible list of maps.
   List<dynamic> toJson() {
-    return [ for (Radio r in radioList) r.toJson() ];
+    return [ for (RadioUnit r in radioList) r.toJson() ];
   }
 }
 

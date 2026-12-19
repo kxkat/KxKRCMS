@@ -1,18 +1,36 @@
 import '/utility/export.dart';
 import '/models/channel.dart';
-import '/models/radio.dart';
+import '../../models/radio_type.dart';
 import '/models/zone.dart';
 
-abstract class ChirpExportInterface extends Radio {
-  new({required super.name, required super.numOfChannels, required super.channelStartsAtZero, required super.frequencies, required super.powerLevels, required super.usePowerLevelName, required super.zones});
+abstract class ChirpExportInterface extends RadioType {
+  new({
+    required super.name,
+    required super.numOfChannels,
+    required super.channelStartsAtZero,
+    required super.frequencies,
+    required super.powerLevels,
+    required super.usePowerLevelName
+  }) : super(
+    emptyChannel: Channel(
+      name: '',
+      rxFreq: frequencies.first.low,
+      txFreq: frequencies.first.low,
+      mode: frequencies.first.modes.first,
+      rxSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "315"),
+      txSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "315"),
+      power: 0,
+      txEnable: false,
+      note: 'Null channel')
+  );
 
   @override
-  List<ExportableContent> exportFiles() {
+  List<ExportableContent> exportFiles(List<Zone> zones) {
 
     List<Channel?> radioChannels = [];
 
     // Build the list of channels in the radio
-    for (Zone z in super.zones) {
+    for (Zone z in zones) {
       /// Zone / group header channel
       // Add a header channel for each zone to represent the group structure
       radioChannels.add(Channel(

@@ -1,16 +1,14 @@
 import '/builtin/radios/chirp_export_interface.dart';
 import '/models/channel.dart';
-import '/models/radio.dart';
+import '../../models/radio_type.dart';
 
 /// Represents the Baofeng UV5R radio model and its configuration.
 ///
 /// This class implements the [ChirpExportInterface] to define specific
 /// hardware characteristics like frequency ranges, power levels, and channel mapping.
 class BaofengUV5R extends ChirpExportInterface {
-  BaofengUV5R({
-    required super.name,
-    required super.zones,
-  }) : super(
+  BaofengUV5R() : super(
+    name: "BAOFENGUV5R",
     numOfChannels: 128,
     channelStartsAtZero: true,
     frequencies: [

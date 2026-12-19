@@ -27,10 +27,10 @@ class TableWidget extends StatelessWidget {
   }
 
   /// Helper to build a bold text widget for table headers.
-  RichText _cellTextHeader(String str) {
-    return RichText(text: TextSpan(
-      text: str,
-      style: const TextStyle(fontWeight: FontWeight.bold)),
+  Widget _cellTextHeader(String str) {
+    return Text(
+      str,
+      style: TextStyle(fontWeight: FontWeight.bold),
       maxLines: 1,
       softWrap: false,
     );

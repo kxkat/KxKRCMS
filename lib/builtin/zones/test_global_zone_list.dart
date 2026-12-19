@@ -1,5 +1,5 @@
 
-import 'package:kxkrcms/builtin/channels/test_channel_list.dart';
+import 'package:kxkrcms/builtin/channels/test_global_channel_list.dart';
 import 'package:kxkrcms/models/zone.dart';
 
 List<Zone> testGlobalZoneList = [
