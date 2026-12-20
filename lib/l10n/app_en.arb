@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "title": "KxKRCMS",
+  "btnCancel": "Cancel",
+  "btnSave": "Save",
   "btnManageView": "Manage System",
   "btnSaveToFile": "Save to File",
   "btnLoadFromFile": "Load from File",

@@ -7,13 +7,13 @@ import 'package:kxkrcms/models/radio_unit.dart';
 List<RadioUnit> testGlobalRadioList = [
   RadioUnit(
     type: BaofengUV5R(),
-    name: 'HRT',
+    name: 'HRT (Hostage Rescue Team)',
     zones: [testGlobalZoneList.first],
     note: 'Hostage Rescue Team - rescue the hostage.'
   ),
   RadioUnit(
     type: BaofengUV5RMini(),
-    name: "MTF",
+    name: "MTF (Mobile Task Force)",
     zones: [testGlobalZoneList.last, testGlobalZoneList.first, testGlobalZoneList.first],
     note: "Mobile Task Force - response to assist other agencies."
   )

@@ -13,6 +13,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get title => 'KxKRCMS';
 
   @override
+  String get btnCancel => 'Cancel';
+
+  @override
+  String get btnSave => 'Save';
+
+  @override
   String get btnManageView => 'Manage System';
 
   @override

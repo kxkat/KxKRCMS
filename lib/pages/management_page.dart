@@ -1,4 +1,5 @@
 import 'package:kxkrcms/l10n/app_localizations.dart';
+import 'package:kxkrcms/widgets/add_edit_channel.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/widgets/global_channel_list_widget.dart';
 import 'package:kxkrcms/widgets/global_zone_list_widget.dart';
@@ -46,7 +47,7 @@ class _ManagementPageState extends State<ManagementPage> {
           body: GlobalChannelListWidget(),
           floatingActionButton: IconButton.filled(
             onPressed: () {
-              print("A");
+              showAddEditChannel(context);
             },
             icon: Icon(Icons.add_box_outlined),
           ),
