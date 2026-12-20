@@ -1,9 +1,11 @@
 import 'package:kxkrcms/l10n/app_localizations.dart';
-import 'package:kxkrcms/widgets/add_edit_channel.dart';
+import 'package:kxkrcms/models/channel.dart';
+import 'package:kxkrcms/models/global_channel_list.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/widgets/global_channel_list_widget.dart';
 import 'package:kxkrcms/widgets/global_zone_list_widget.dart';
 import 'package:kxkrcms/widgets/global_radio_list_widget.dart';
+import 'package:kxkrcms/widgets/text_edit_popup.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A widget that provides a management interface for channels, zones, and radios.
@@ -47,7 +49,26 @@ class _ManagementPageState extends State<ManagementPage> {
           body: GlobalChannelListWidget(),
           floatingActionButton: IconButton.filled(
             onPressed: () {
-              showAddEditChannel(context, null);
+              showTextEditPopup(
+                context,
+                AppLocalizations.of(context)!.pptSetChannelName,
+                '',
+                (n) {
+                  String? name = Channel.validateName(n);
+                  if (name == null || GlobalChannelList.get().containsChannelName(name)) return;
+                  setState(() => GlobalChannelList.get().addChannel(Channel(
+                    name: name,
+                    rxFreq: '',
+                    txFreq: '',
+                    mode: ChannelMode.FM, 
+                    rxSqlSig: null,
+                    txSqlSig: null,
+                    power: 0,
+                    txEnable: false,
+                    note: 'A new channel' // TODO
+                  )));
+                },
+              );
             },
             icon: Icon(Icons.add_box_outlined),
           ),

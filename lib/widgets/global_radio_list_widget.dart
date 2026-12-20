@@ -3,6 +3,7 @@ import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/models/global_radio_list.dart';
 import 'package:kxkrcms/models/radio_unit.dart';
 import 'package:kxkrcms/utility/save_load.dart';
+import 'package:kxkrcms/widgets/confirm_popup.dart';
 import 'package:kxkrcms/widgets/table_widget.dart';
 import 'package:kxkrcms/widgets/text_edit_popup.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,8 +26,9 @@ class _GlobalRadioList extends State<GlobalRadioListWidget> {
       "# ZONES",
       "COMMENT",
       "EXPORT",
+      "DELETE",
     ];// TODO
-    List<int> flex = [1, 2, 2, 1, 4, 1];
+    List<int> flex = [1, 2, 2, 1, 4, 1, 1];
 
     return TableWidget<RadioUnit>(
       header: header,
@@ -46,7 +48,16 @@ class _GlobalRadioList extends State<GlobalRadioListWidget> {
         ),
         CellData(text: r.type.name),
         CellData(text: "${r.zones.length} / ${r.maxZones}"),
-        CellData(text: r.note),
+        CellData(
+          text: r.note,
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetRadioName,
+            r.note,
+            (n) {
+              setState(() => r.note = n);
+            })
+        ),
         CellData(
           text: AppLocalizations.of(context)!.btnPptClick,
           onPressed: (){
@@ -55,6 +66,14 @@ class _GlobalRadioList extends State<GlobalRadioListWidget> {
               saveFile(f.value, f.name);
             }
           },
+        ),
+        CellData(
+          text: '[X]',
+          onPressed: () => showConfirmPopup(
+            context,
+            AppLocalizations.of(context)!.pptRadioConfirmDelete,
+            () => setState(() => GlobalRadioList.get().delete(r)),
+          )
         ),
       ],
     );

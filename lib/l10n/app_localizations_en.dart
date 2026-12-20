@@ -19,6 +19,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btnSave => 'Save';
 
   @override
+  String get btnConfirm => 'Confirm';
+
+  @override
   String get btnPptClick => '[CLICK]';
 
   @override
@@ -64,10 +67,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pptSetChannelComment => 'Set Channel Comment';
 
   @override
+  String get pptChannelConfirmDelete => 'Delete Channel';
+
+  @override
   String get pptSetZoneName => 'Set Zone Name';
 
   @override
+  String get pptZoneConfirmDelete => 'Delete Zone';
+
+  @override
   String get pptSetRadioName => 'Set Radio Name';
+
+  @override
+  String get pptRadioConfirmDelete => 'Delete Radio';
 
   @override
   String get helloWorld => 'Hello World!';

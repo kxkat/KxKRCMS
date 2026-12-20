@@ -3,6 +3,7 @@
   "title": "KxKRCMS",
   "btnCancel": "Cancel",
   "btnSave": "Save",
+  "btnConfirm": "Confirm",
   "btnPptClick": "[CLICK]",
   "btnManageView": "Manage System",
   "btnSaveToFile": "Save to File",
@@ -19,10 +20,13 @@
   "pptSetChannelPower": "Set Channel Power",
   "pptSetChannelTxEnable": "Set Channel Tx Exabled",
   "pptSetChannelComment": "Set Channel Comment",
+  "pptChannelConfirmDelete": "Delete Channel",
 
   "pptSetZoneName": "Set Zone Name",
+  "pptZoneConfirmDelete": "Delete Zone",
 
   "pptSetRadioName": "Set Radio Name",
+  "pptRadioConfirmDelete": "Delete Radio",
 
   "helloWorld": "Hello World!",
   "@helloWorld": {

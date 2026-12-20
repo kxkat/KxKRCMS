@@ -109,6 +109,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get btnSave;
 
+  /// No description provided for @btnConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get btnConfirm;
+
   /// No description provided for @btnPptClick.
   ///
   /// In en, this message translates to:
@@ -199,17 +205,35 @@ abstract class AppLocalizations {
   /// **'Set Channel Comment'**
   String get pptSetChannelComment;
 
+  /// No description provided for @pptChannelConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Channel'**
+  String get pptChannelConfirmDelete;
+
   /// No description provided for @pptSetZoneName.
   ///
   /// In en, this message translates to:
   /// **'Set Zone Name'**
   String get pptSetZoneName;
 
+  /// No description provided for @pptZoneConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Zone'**
+  String get pptZoneConfirmDelete;
+
   /// No description provided for @pptSetRadioName.
   ///
   /// In en, this message translates to:
   /// **'Set Radio Name'**
   String get pptSetRadioName;
+
+  /// No description provided for @pptRadioConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Radio'**
+  String get pptRadioConfirmDelete;
 
   /// The conventional newborn programmer greeting
   ///

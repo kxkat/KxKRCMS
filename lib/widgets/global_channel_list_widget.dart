@@ -1,4 +1,5 @@
 import 'package:kxkrcms/l10n/app_localizations.dart';
+import 'package:kxkrcms/widgets/confirm_popup.dart';
 import 'package:kxkrcms/widgets/selection_popup.dart';
 import 'package:kxkrcms/widgets/table_widget.dart';
 import 'package:kxkrcms/widgets/text_edit_popup.dart';
@@ -15,7 +16,7 @@ class GlobalChannelListWidget extends StatefulWidget {
 
 class _GlobalChannelList extends State<GlobalChannelListWidget> {
 
-  List<int> flex = [1, 2, 2, 2, 1, 2, 2, 1, 1, 4];
+  List<int> flex = [1, 2, 2, 2, 1, 2, 2, 1, 1, 4, 1];
   List<String> header = [
     "ID",
     "NAME",
@@ -27,6 +28,7 @@ class _GlobalChannelList extends State<GlobalChannelListWidget> {
     "POWER",
     "TX?",
     "COMMENT",
+    "DELETE",
   ]; // TODO
 
   @override
@@ -113,6 +115,14 @@ class _GlobalChannelList extends State<GlobalChannelListWidget> {
             (n) {
               setState(() => c.note = n);
             }),
+        ),
+        CellData(
+          text: '[X]',
+          onPressed: () => showConfirmPopup(
+            context,
+            AppLocalizations.of(context)!.pptChannelConfirmDelete,
+            () => setState(() => GlobalChannelList.get().delete(c)),
+          )
         ),
       ]
     );

@@ -1,4 +1,6 @@
 import 'package:kxkrcms/builtin/channels/test_global_channel_list.dart';
+import 'package:kxkrcms/models/global_zone_list.dart';
+import 'package:kxkrcms/models/zone.dart';
 
 import 'channel.dart';
 
@@ -20,6 +22,12 @@ class GlobalChannelList {
     return _globalChannelList!;
   }
 
+  bool addChannel(Channel channel) {
+    if (containsChannelName(channel.name)) return false;
+    channelList.add(channel);
+    return true;
+  }
+
   /// The list of all channels.
   List<Channel> channelList;
 
@@ -29,6 +37,11 @@ class GlobalChannelList {
   /// Removes a specific [channel] from the list.
   void delete(Channel channel) {
     channelList.remove(channel);
+    for (Zone z in GlobalZoneList.get().zoneList) {
+      while (z.channels.contains(channel)) {
+        z.channels.remove(channel);
+      }
+    }
   }
 
   int getChannelIndex(Channel channel) {

@@ -1,4 +1,6 @@
 import 'package:kxkrcms/builtin/zones/test_global_zone_list.dart';
+import 'package:kxkrcms/models/global_radio_list.dart';
+import 'package:kxkrcms/models/radio_unit.dart';
 
 import '/models/zone.dart';
 
@@ -29,6 +31,11 @@ class GlobalZoneList {
   /// Removes a specific [zone] from the list.
   void delete(Zone zone) {
     zoneList.remove(zone);
+    for (RadioUnit r in GlobalRadioList.get().radioList) {
+      while (r.zones.contains(zone)) {
+        r.zones.remove(zone);
+      }
+    }
   }
 
 
