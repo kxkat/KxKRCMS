@@ -1,4 +1,5 @@
 import 'package:kittkatflutterlibrary/kittkatflutterlibrary.dart';
+import 'package:kxkrcms/utility/before_unload.dart';
 import 'package:kxkrcms/utility/save_load.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/pages/management_page.dart';
@@ -45,6 +46,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+  @override
+  void initState() {
+    WebExitWarning.enable();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
