@@ -8,7 +8,8 @@ class Zone {
   /// Yes, there is a reason this is set to 24. When exported to a chirp
   /// compatible radio (no actual zones) zones will be 25 channel wide sections
   /// in the radio. The first channel in the section is the name of the zone.
-  static int maxSize = 24;
+  static int maxSize = 25;
+  static int numChannels = 24;
 
   /// Name of the zone.
   String name;
@@ -29,7 +30,7 @@ class Zone {
   /// Returns `true` if the channel was added successfully, `false` if
   /// the zone is full or the channel already exists.
   bool addChannel(Channel channel) {
-    if (channels.length > maxSize) return false;
+    if (channels.length > (maxSize -1)) return false;
     if (channels.contains(channel)) return false;
     channels.add(channel);
     return true;

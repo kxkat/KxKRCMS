@@ -27,7 +27,7 @@ class _GlobalChannelList extends State<GlobalZoneListWidget> {
       tableItems.add([
         TableWidget.cellText((GlobalZoneList.get().getZoneIndex(z) + 1).toString()),
         TableWidget.cellText(z.name),
-        TableWidget.cellText("${z.channels.length} / ${Zone.maxSize}"),
+        TableWidget.cellText("${z.channels.length} / ${Zone.numChannels}"),
         TableWidget.cellText(z.note),
       ]);
     }

@@ -1,5 +1,6 @@
 
 import 'package:kxkrcms/builtin/radios/baofeng_uv5r.dart';
+import 'package:kxkrcms/builtin/radios/baofeng_uv5r_mini.dart';
 import 'package:kxkrcms/builtin/zones/test_global_zone_list.dart';
 import 'package:kxkrcms/models/radio_unit.dart';
 
@@ -11,7 +12,7 @@ List<RadioUnit> testGlobalRadioList = [
     note: 'Hostage Rescue Team - rescue the hostage.'
   ),
   RadioUnit(
-    type: BaofengUV5R(),
+    type: BaofengUV5RMini(),
     name: "MTF",
     zones: [testGlobalZoneList.last, testGlobalZoneList.first, testGlobalZoneList.first],
     note: "Mobile Task Force - response to assist other agencies."
