@@ -17,8 +17,8 @@ class GlobalChannelList {
   }
 
   static GlobalChannelList get() {
-    // _globalChannelList ??= GlobalChannelList(channelList: []);
-    _globalChannelList ??= GlobalChannelList(channelList: testGlobalChannelList);
+    _globalChannelList ??= GlobalChannelList(channelList: []);
+    // _globalChannelList ??= GlobalChannelList(channelList: testGlobalChannelList);
     return _globalChannelList!;
   }
 

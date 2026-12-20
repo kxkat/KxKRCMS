@@ -14,8 +14,8 @@ class GlobalRadioList {
   }
 
   static GlobalRadioList get() {
-    // _globalRadioList ??= GlobalRadioList(radioList: []);
-    _globalRadioList ??= GlobalRadioList(radioList: testGlobalRadioList);
+    _globalRadioList ??= GlobalRadioList(radioList: []);
+    // _globalRadioList ??= GlobalRadioList(radioList: testGlobalRadioList);
     return _globalRadioList!;
   }
 

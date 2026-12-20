@@ -17,8 +17,8 @@ class GlobalZoneList {
   }
 
   static GlobalZoneList get() {
-    // _globalZoneList ??= GlobalZoneList(zoneList: []);
-    _globalZoneList ??= GlobalZoneList(zoneList: testGlobalZoneList);
+    _globalZoneList ??= GlobalZoneList(zoneList: []);
+    // _globalZoneList ??= GlobalZoneList(zoneList: testGlobalZoneList);
     return _globalZoneList!;
   }
 
