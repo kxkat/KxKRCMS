@@ -6,10 +6,10 @@ import 'package:material_ui/material_ui.dart';
 /// within each cell if the content exceeds the available width.
 class TableWidget extends StatelessWidget {
   /// The data to be displayed in the table body, where each inner list represents a row.
-  final List<List<String>> tableItems;
+  final List<List<Widget>> tableItems;
 
   /// The labels for the header row.
-  final List<String> header;
+  final List<Widget> header;
 
   /// The flex factors for each column to control their relative widths.
   final List<int> flex;
@@ -22,12 +22,12 @@ class TableWidget extends StatelessWidget {
   });
 
   /// Helper to build a standard text widget for table cells.
-  Text _cellText(String str) {
+  static Text cellText(String str) {
     return Text(str, maxLines: 1, softWrap: false);
   }
 
   /// Helper to build a bold text widget for table headers.
-  Widget _cellTextHeader(String str) {
+  static Text cellTextHeader(String str) {
     return Text(
       str,
       style: TextStyle(fontWeight: FontWeight.bold),
@@ -44,7 +44,7 @@ class TableWidget extends StatelessWidget {
       headerWidgets.add(_buildCell(
         context: context,
         flex: flex[i],
-        child: _cellTextHeader(header[i])
+        child: header[i]
       ));
     }
 
@@ -56,7 +56,7 @@ class TableWidget extends StatelessWidget {
         tempList.add(_buildCell(
           context: context,
           flex: flex[j],
-          child: _cellText(tableItems[i][j])
+          child: tableItems[i][j]
         ));
       }
       rowWidgets.add(tempList);

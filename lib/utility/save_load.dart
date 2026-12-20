@@ -32,7 +32,7 @@ Future<String?> readFile() async {
   } else { return null; }
 }
 
-Future<void> saveFile(String content) async {
+Future<void> saveFile(String content, String name) async {
   // Create a base64-encoded data URL
   final bytes = utf8.encode(content);
   final base64String = base64Encode(bytes);
@@ -41,7 +41,7 @@ Future<void> saveFile(String content) async {
   // Create a download link and trigger it
   web.HTMLAnchorElement()
     ..href = uri
-    ..download = 'kxkrcms.json'
+    ..download = name
     ..click();
 }
 
@@ -61,7 +61,7 @@ Future<bool> saveToFile() async {
     'radios': radioList,
   };
   
-  saveFile(jsonEncode(json));
+  saveFile(jsonEncode(json), 'kxkrcms.json');
   return true;
 }
 

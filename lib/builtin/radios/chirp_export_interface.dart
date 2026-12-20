@@ -19,13 +19,13 @@ abstract class ChirpExportInterface extends RadioType {
       mode: frequencies.first.modes.first,
       rxSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "315"),
       txSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "315"),
-      power: 0,
+      power: 0.1,
       txEnable: false,
       note: 'Null channel')
   );
 
   @override
-  List<ExportableContent> exportFiles(List<Zone> zones) {
+  List<ExportableContent> exportFiles(String name, List<Zone> zones) {
 
     List<Channel?> radioChannels = [];
 
@@ -33,17 +33,9 @@ abstract class ChirpExportInterface extends RadioType {
     for (Zone z in zones) {
       /// Zone / group header channel
       // Add a header channel for each zone to represent the group structure
-      radioChannels.add(Channel(
-        name: z.name,
-        rxFreq: super.frequencies[0].low,
-        txFreq: super.frequencies[0].low,
-        mode: super.frequencies[0].modes[0],
-        rxSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "455"),
-        txSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "455"),
-        power: 0.1,
-        txEnable: false,
-        note: z.name
-      ));
+      Channel headerChannel = super.emptyChannel.clone();
+      headerChannel.name = z.name;
+      radioChannels.add(headerChannel);
 
       int zChannelCount = 0;
       // Add the actual channels belonging to the zone
@@ -59,12 +51,11 @@ abstract class ChirpExportInterface extends RadioType {
     }
 
     // Convert the list to CSV format
-    String out = "";
+    String out = "Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE\n";
 
-    int channelID = 1;
-    for (Channel? c in radioChannels) {
+    for (int i = 0; i < radioChannels.length; i++) {
+      Channel? c = radioChannels[i];
       if (c == null) {
-        channelID++;
         continue;
       }
 
@@ -115,11 +106,11 @@ abstract class ChirpExportInterface extends RadioType {
       String power = "${c.power}W";
 
       // Append the formatted CSV line for this channel
-      out += "$channelID,${c.name},${c.rxFreq},$duplexChar,$offset,$tone,$rToneFreq,$cToneFreq,$dtcsCode,$dtcsPolarity,$rxDtcsCode,$crossMode,${c.mode.name.toUpperCase()},$tstep,$skip,$power,${c.note},,,,\n";
+      out += "${i+1},${c.name},${c.rxFreq},$duplexChar,$offset,$tone,$rToneFreq,$cToneFreq,$dtcsCode,$dtcsPolarity,$rxDtcsCode,$crossMode,${c.mode.name.toUpperCase()},$tstep,$skip,$power,${c.note},,,,\n";
     }
 
     // Return in a way where the UI can handle the file download
-    return [ExportableContent(name: "${super.name}-channels.csv", value: out)];
+    return [ExportableContent(name: "$name-channels.csv", value: out)];
   }
 }
 

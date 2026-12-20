@@ -46,6 +46,10 @@ class SqlSignal {
       value: json['value']
     );
   }
+
+  SqlSignal clone() {
+    return SqlSignal(type: type, value: value);
+  }
 }
 
 /// A [Channel] contains all the data needed for the channel on the radio.
@@ -116,6 +120,19 @@ class Channel {
       txEnable: json['txEnable'],
       note: json['note'],
     );
+  }
+
+  Channel clone() {
+    return Channel(
+      name: name,
+      rxFreq: rxFreq,
+      txFreq: txFreq,
+      mode: mode,
+      rxSqlSig: rxSqlSig?.clone(),
+      txSqlSig: txSqlSig?.clone(),
+      power: power,
+      txEnable: txEnable,
+      note: note);
   }
 
   /// Checks if this channel is equal to another channel based on name and RX frequency.

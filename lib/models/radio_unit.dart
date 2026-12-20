@@ -24,7 +24,7 @@ class RadioUnit {
     return tmpZones;
   }
 
-  List<ExportableContent> exportFiles() => type.exportFiles(validateZones());
+  List<ExportableContent> exportFiles() => type.exportFiles(name, validateZones());
 
   Map<String, dynamic> toJson() {
     return {

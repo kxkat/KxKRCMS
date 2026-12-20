@@ -16,34 +16,34 @@ class _GlobalChannelList extends State<GlobalChannelListWidget> {
 
   @override
   Widget build(BuildContext context) {
-    List<String> header = [
-      "ID",
-      "NAME",
-      "RX FREQ",
-      "TX FREQ",
-      "MODE",
-      "RX SQL",
-      "TX SQL",
-      "TX?",
-      "COMMENT",
+    List<Widget> header = [
+      TableWidget.cellTextHeader("ID"),
+      TableWidget.cellTextHeader("NAME"),
+      TableWidget.cellTextHeader("RX FREQ"),
+      TableWidget.cellTextHeader("TX FREQ"),
+      TableWidget.cellTextHeader("MODE"),
+      TableWidget.cellTextHeader("RX SQL"),
+      TableWidget.cellTextHeader("TX SQL"),
+      TableWidget.cellTextHeader("TX?"),
+      TableWidget.cellTextHeader("COMMENT"),
     ]; // TODO
     List<int> flex = [1, 2, 2, 2, 1, 2, 2, 1, 4];
-    List<List<String>> tableItems = [];
+    List<List<Widget>> tableItems = [];
     for (Channel c in GlobalChannelList.get().channelList) {
       tableItems.add([
-        (GlobalChannelList.get().getChannelIndex(c) + 1).toString(),
-        c.name,
-        c.rxFreq,
-        c.txFreq,
-        c.mode.name.toUpperCase(),
-        c.rxSqlSig == null
+        TableWidget.cellText((GlobalChannelList.get().getChannelIndex(c) + 1).toString()),
+        TableWidget.cellText(c.name),
+        TableWidget.cellText(c.rxFreq),
+        TableWidget.cellText(c.txFreq),
+        TableWidget.cellText(c.mode.name.toUpperCase()),
+        TableWidget.cellText(c.rxSqlSig == null
           ? AppLocalizations.of(context)!.pptNone
-          : "${c.rxSqlSig!.type.name.toUpperCase()}-${c.rxSqlSig!.value}",
-        c.txSqlSig == null
+          : "${c.rxSqlSig!.type.name.toUpperCase()}-${c.rxSqlSig!.value}"),
+        TableWidget.cellText(c.txSqlSig == null
           ? AppLocalizations.of(context)!.pptNone
-          : "${c.txSqlSig!.type.name.toUpperCase()}-${c.txSqlSig!.value}",
-        c.txEnable ? "Y" : "N", // TODO
-        c.note,
+          : "${c.txSqlSig!.type.name.toUpperCase()}-${c.txSqlSig!.value}"),
+        TableWidget.cellText(c.txEnable ? "Y" : "N"), // TODO
+        TableWidget.cellText(c.note),
       ]);
     }
 
