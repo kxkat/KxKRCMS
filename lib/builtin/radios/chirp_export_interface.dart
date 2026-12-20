@@ -17,8 +17,8 @@ abstract class ChirpExportInterface extends RadioType {
       rxFreq: frequencies.first.low,
       txFreq: frequencies.first.low,
       mode: frequencies.first.modes.first,
-      rxSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "315"),
-      txSqlSig: SqlSignal(type: SqlSignalType.dcs, value: "315"),
+      rxSqlSig: SqlSignal(type: SqlSignalType.DCS, value: "315"),
+      txSqlSig: SqlSignal(type: SqlSignalType.DCS, value: "315"),
       power: 0.1,
       txEnable: false,
       note: 'Null channel')
@@ -84,18 +84,18 @@ abstract class ChirpExportInterface extends RadioType {
         if (c.rxSqlSig != null) {
           SqlSignalType rxType = c.rxSqlSig!.type;
           // Handle DTCS (Digital Tone)
-          if (txType == SqlSignalType.dcs && rxType == SqlSignalType.dcs) {
+          if (txType == SqlSignalType.DCS && rxType == SqlSignalType.DCS) {
             tone = "DTCS";
             dtcsCode = c.txSqlSig!.value;
           }
           // Handle CTSCS (Continuous Tone-Coded Squelch System)
-          else if (txType == SqlSignalType.ctcss && rxType == SqlSignalType.ctcss) {
+          else if (txType == SqlSignalType.CTCSS && rxType == SqlSignalType.CTCSS) {
             tone = "TSQL";
             cToneFreq = c.txSqlSig!.value;
           }
         }
         // Handle single-sided CTCSS
-        else if (txType == SqlSignalType.ctcss) {
+        else if (txType == SqlSignalType.CTCSS) {
           tone = "Tone";
           rToneFreq = c.txSqlSig!.value;
         }

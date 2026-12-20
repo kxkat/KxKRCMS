@@ -1,4 +1,5 @@
 import 'package:kxkrcms/l10n/app_localizations.dart';
+import 'package:kxkrcms/widgets/selection_popup.dart';
 import 'package:kxkrcms/widgets/table_widget.dart';
 import 'package:kxkrcms/widgets/text_edit_popup.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,20 +39,81 @@ class _GlobalChannelList extends State<GlobalChannelListWidget> {
         CellData(text: (GlobalChannelList.get().getChannelIndex(c) + 1).toString()),
         CellData(
           text: c.name,
-          onPressed: () => showTextEditPopup(context, c, c.name, (n) => setState(() => c.name = n))
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelName,
+            c.name,
+            (n) {
+              String? name = Channel.validateName(n);
+              if (name == null || GlobalChannelList.get().containsChannelName(name)) return;
+              setState(() => c.name = name);
+            }),
         ),
-        CellData(text: c.rxFreq),
-        CellData(text: c.txFreq),
-        CellData(text: c.mode.name),
+        CellData(
+          text: c.rxFreq,
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelRxFreq,
+            c.rxFreq,
+            (f) {
+              setState(() => c.rxFreq = f);
+            })
+        ),
+        CellData(text: c.txFreq,
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelTxFreq,
+            c.txFreq,
+            (f) {
+              setState(() => c.txFreq = f);
+            })
+        ),
+        CellData(
+          text: c.mode.name,
+          onPressed: () => showSelectionPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelMode,
+            ChannelMode.values.asNameMap().keys.toList(),
+            (s) {
+              setState(() => c.mode = ChannelMode.values.asNameMap()[s]!);
+            }),
+        ),
         CellData(text: c.rxSqlSig == null
           ? AppLocalizations.of(context)!.pptNone
           : "${c.rxSqlSig!.type.name.toUpperCase()}-${c.rxSqlSig!.value}"),
         CellData(text: c.txSqlSig == null
           ? AppLocalizations.of(context)!.pptNone
           : "${c.txSqlSig!.type.name.toUpperCase()}-${c.txSqlSig!.value}"),
-        CellData(text: '${c.power}w'),
-        CellData(text: c.txEnable ? "Y" : "N"),
-        CellData(text: c.note),
+        CellData(
+          text: '${c.power.toStringAsFixed(1)}w',
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelPower,
+            c.power.toStringAsFixed(1),
+            (p) {
+              setState(() => c.power = Channel.validatePower(p));
+            })
+        ),
+        CellData(
+          text: c.txEnable ? "Y" : "N",
+          onPressed: () => showSelectionPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelTxEnable,
+            ['ENABLE', 'DISABLE'],
+            (s) {
+              setState(() => c.txEnable = s == 'ENABLE'? true : false);
+            }),
+        ),
+        CellData(
+          text: c.note,
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetChannelComment,
+            c.note,
+            (n) {
+              setState(() => c.note = n);
+            }),
+        ),
       ]
     );
   }

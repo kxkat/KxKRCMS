@@ -37,6 +37,13 @@ class GlobalZoneList {
     return zoneList.indexOf(channel);
   }
 
+  bool containsZoneName(String name) {
+    for (Zone r in zoneList) {
+      if (r.name == name) return true;
+    }
+    return false;
+  }
+
   /// Factory constructor to create a [GlobalZoneList] from a JSON list.
   factory GlobalZoneList.fromJson(List<dynamic> json) {
     List<Zone> zl = [];

@@ -12,8 +12,8 @@ class BaofengUV5RMini extends ChirpExportInterface {
     numOfChannels: 999,
     channelStartsAtZero: false,
     frequencies: [
-      RadioTypeFreqs(low: "136.00000", high: "174.00000", modes: [ChannelMode.nfm, ChannelMode.fm]),
-      RadioTypeFreqs(low: "400.00000", high: "520.00000", modes: [ChannelMode.nfm, ChannelMode.fm])
+      RadioTypeFreqs(low: "136.00000", high: "174.00000", modes: [ChannelMode.NFM, ChannelMode.FM]),
+      RadioTypeFreqs(low: "400.00000", high: "520.00000", modes: [ChannelMode.NFM, ChannelMode.FM])
     ],
     powerLevels: [
       RadioTemplatePowerLevel(name: "Low", power: 1.0),

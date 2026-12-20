@@ -19,6 +19,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btnSave => 'Save';
 
   @override
+  String get btnPptClick => '[CLICK]';
+
+  @override
   String get btnManageView => 'Manage System';
 
   @override
@@ -38,6 +41,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pptNone => 'NONE';
+
+  @override
+  String get pptSetChannelName => 'Set Channel Name';
+
+  @override
+  String get pptSetChannelRxFreq => 'Set Channel Rx Freq';
+
+  @override
+  String get pptSetChannelTxFreq => 'Set Channel Tx Freq';
+
+  @override
+  String get pptSetChannelMode => 'Set Channel Mode';
+
+  @override
+  String get pptSetChannelPower => 'Set Channel Power';
+
+  @override
+  String get pptSetChannelTxEnable => 'Set Channel Tx Exabled';
+
+  @override
+  String get pptSetChannelComment => 'Set Channel Comment';
+
+  @override
+  String get pptSetZoneName => 'Set Zone Name';
+
+  @override
+  String get pptSetRadioName => 'Set Radio Name';
 
   @override
   String get helloWorld => 'Hello World!';

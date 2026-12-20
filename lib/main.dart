@@ -29,8 +29,10 @@ class MyApp extends StatelessWidget {
         Locale('en'),
       ],
       themeMode: ThemeMode.dark,
-      theme: ThemeData(),
-      darkTheme: ThemeData(brightness: .dark),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: .dark)),
       home: const HomePage(title: 'Flutter Demo Home Page'),
     );
   }

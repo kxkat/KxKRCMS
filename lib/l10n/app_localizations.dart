@@ -109,6 +109,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get btnSave;
 
+  /// No description provided for @btnPptClick.
+  ///
+  /// In en, this message translates to:
+  /// **'[CLICK]'**
+  String get btnPptClick;
+
   /// No description provided for @btnManageView.
   ///
   /// In en, this message translates to:
@@ -150,6 +156,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NONE'**
   String get pptNone;
+
+  /// No description provided for @pptSetChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Name'**
+  String get pptSetChannelName;
+
+  /// No description provided for @pptSetChannelRxFreq.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Rx Freq'**
+  String get pptSetChannelRxFreq;
+
+  /// No description provided for @pptSetChannelTxFreq.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Tx Freq'**
+  String get pptSetChannelTxFreq;
+
+  /// No description provided for @pptSetChannelMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Mode'**
+  String get pptSetChannelMode;
+
+  /// No description provided for @pptSetChannelPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Power'**
+  String get pptSetChannelPower;
+
+  /// No description provided for @pptSetChannelTxEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Tx Exabled'**
+  String get pptSetChannelTxEnable;
+
+  /// No description provided for @pptSetChannelComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Channel Comment'**
+  String get pptSetChannelComment;
+
+  /// No description provided for @pptSetZoneName.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Zone Name'**
+  String get pptSetZoneName;
+
+  /// No description provided for @pptSetRadioName.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Radio Name'**
+  String get pptSetRadioName;
 
   /// The conventional newborn programmer greeting
   ///

@@ -3,25 +3,33 @@ import 'channel_extension.dart';
 /// The mode of the channel.
 enum ChannelMode {
   /// Frequency Modulation.
-  fm,
+  // ignore: constant_identifier_names
+  FM,
   /// Narrowband Frequency Modulation.
-  nfm,
+  // ignore: constant_identifier_names
+  NFM,
   /// Amplitude Modulation
-  am,
+  // ignore: constant_identifier_names
+  AM,
   /// Upper Side Band
-  usb,
+  // ignore: constant_identifier_names
+  USB,
   /// Lower Side Band
-  lsb,
+  // ignore: constant_identifier_names
+  LSB,
 }
 
 /// The type of Squelch signal.
 enum SqlSignalType {
   /// Continuous Tone-Coded Squelch System.
-  ctcss,
+  // ignore: constant_identifier_names
+  CTCSS,
   /// Digital Coded Squelch.
-  dcs,
+  // ignore: constant_identifier_names
+  DCS,
   /// Color code.
-  color,
+  // ignore: constant_identifier_names
+  COLOR,
 }
 
 /// Represents a Squelch signal.
@@ -96,6 +104,15 @@ class Channel {
       return "0.00000";
     }
     return value.toStringAsFixed(5);
+  }
+
+  static double validatePower(String power) {
+    power = power.toUpperCase().replaceAll('w', '');
+    double? value = double.tryParse(power);
+    if (value == null || value < 0) {
+      return 0.0;
+    }
+    return double.parse(value.toStringAsFixed(1));
   }
 
   /// Constructor for a [Channel].

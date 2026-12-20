@@ -1,25 +1,26 @@
 import 'package:kxkrcms/l10n/app_localizations.dart';
-import 'package:kxkrcms/models/channel.dart';
 import 'package:material_ui/material_ui.dart';
 
 void showTextEditPopup(
   BuildContext context,
-  Channel? channel,
+  String title,
   String? initialValue,
   Function(String) onSave,
 ) {
   String text = "";
+  var focusNode = FocusNode();
+  Widget textField = TextFormField(
+    initialValue: initialValue,
+    onChanged: (value) => text = value,
+    focusNode: focusNode,
+  );
   showDialog(
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: Text("TODO TITLE"),
+        title: Text(title),
         content: Column(mainAxisSize: .min, children: [
-          Text("TODO Edit Channel"),
-          TextFormField(
-            initialValue: initialValue,
-            onChanged: (value) => text = value
-          ),
+          textField,
         ]),
         actions: [
           MaterialButton(
@@ -39,4 +40,5 @@ void showTextEditPopup(
       );
     },
   );
+  focusNode.requestFocus();
 }

@@ -36,6 +36,13 @@ class GlobalRadioList {
     return radioList.indexOf(channel);
   }
 
+  bool containsRadioName(String name) {
+    for (RadioUnit r in radioList) {
+      if (r.name == name) return true;
+    }
+    return false;
+  }
+
   /// Factory constructor to create a [GlobalRadioList] from a JSON list.
   factory GlobalRadioList.fromJson(List<dynamic> json) {
     List<RadioUnit> rl = [];

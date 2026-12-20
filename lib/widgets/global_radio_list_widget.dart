@@ -1,8 +1,10 @@
 
+import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/models/global_radio_list.dart';
 import 'package:kxkrcms/models/radio_unit.dart';
 import 'package:kxkrcms/utility/save_load.dart';
 import 'package:kxkrcms/widgets/table_widget.dart';
+import 'package:kxkrcms/widgets/text_edit_popup.dart';
 import 'package:material_ui/material_ui.dart';
 
 class GlobalRadioListWidget extends StatefulWidget {
@@ -32,19 +34,28 @@ class _GlobalRadioList extends State<GlobalRadioListWidget> {
       tableItems: GlobalRadioList.get().radioList,
       rowBuilder: (r) => [
         CellData(text: (GlobalRadioList.get().getRadioIndex(r) + 1).toString()),
-        CellData(text: r.name),
+        CellData(
+          text: r.name,
+          onPressed: () => showTextEditPopup(
+            context,
+            AppLocalizations.of(context)!.pptSetRadioName,
+            r.name,
+            (n) {
+              setState(() => GlobalRadioList.get().containsRadioName(n)? r.name = r.name : r.name = n);
+            })
+        ),
         CellData(text: r.type.name),
         CellData(text: "${r.zones.length} / ${r.maxZones}"),
         CellData(text: r.note),
         CellData(
-          text: "[CLICK]",
+          text: AppLocalizations.of(context)!.btnPptClick,
           onPressed: (){
             List<ExportableContent> files = r.exportFiles();
             for (ExportableContent f in files) {
               saveFile(f.value, f.name);
             }
           },
-        ), // TODO
+        ),
       ],
     );
   }
