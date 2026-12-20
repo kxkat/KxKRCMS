@@ -29,7 +29,7 @@ class GlobalChannelList {
   new({required this.channelList});
 
   bool addChannel(Channel channel) {
-    if (containsChannelName(channel.name)) return false;
+    if (getChannelByName(channel.name) != null) return false;
     channelList.add(channel);
     return true;
   }
@@ -49,11 +49,11 @@ class GlobalChannelList {
     return channelList.indexOf(channel);
   }
 
-  bool containsChannelName(String name) {
+  Channel? getChannelByName(String name) {
     for (Channel c in channelList) {
-      if (c.name == name) return true;
+      if (c.name == name) return c;
     }
-    return false;
+    return null;
   }
 
   /// Factory constructor to create a [GlobalChannelList] from a JSON list.

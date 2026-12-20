@@ -71,7 +71,7 @@ class _ManagementPageState extends State<ManagementPage> {
                 '',
                 (n) {
                   String? name = Channel.validateName(n);
-                  if (name == null || GlobalChannelList.get().containsChannelName(name)) return;
+                  if (name == null || GlobalChannelList.get().getChannelByName(name) != null) return;
                   setState(() => GlobalChannelList.get().addChannel(Channel(
                     name: name,
                     rxFreq: '',
@@ -100,7 +100,7 @@ class _ManagementPageState extends State<ManagementPage> {
                 '',
                 (n) {
                   String? name = n;
-                  if (name == null || GlobalZoneList.get().containsZoneName(name)) return;
+                  if (name == null || GlobalZoneList.get().getZoneByName(name) != null) return;
                   setState(() => GlobalZoneList.get().addZone(Zone(
                     name: name,
                     channels: [],

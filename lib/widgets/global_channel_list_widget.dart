@@ -47,7 +47,7 @@ class _GlobalChannelList extends State<GlobalChannelListWidget> {
             c.name,
             (n) {
               String? name = Channel.validateName(n);
-              if (name == null || GlobalChannelList.get().containsChannelName(name)) return;
+              if (name == null || GlobalChannelList.get().getChannelByName(name) != null) return;
               setState(() => c.name = name);
             }),
         ),

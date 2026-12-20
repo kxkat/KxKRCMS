@@ -29,7 +29,7 @@ class GlobalZoneList {
   new({required this.zoneList});
 
   bool addZone(Zone zone) {
-    if (containsZoneName(zone.name)) return false;
+    if (getZoneByName(zone.name) != null) return false;
     zoneList.add(zone);
     return true;
   }
@@ -49,11 +49,11 @@ class GlobalZoneList {
     return zoneList.indexOf(channel);
   }
 
-  bool containsZoneName(String name) {
-    for (Zone r in zoneList) {
-      if (r.name == name) return true;
+  Zone? getZoneByName(String name) {
+    for (Zone z in zoneList) {
+      if (z.name == name) return z;
     }
-    return false;
+    return null;
   }
 
   /// Factory constructor to create a [GlobalZoneList] from a JSON list.
