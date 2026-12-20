@@ -71,6 +71,7 @@ Future<bool> loadFromFile() async {
 
   Map<String, dynamic> jsonObject = jsonDecode(loadedFile!);
 
+  // ignore: unused_local_variable
   int verison = jsonObject['version'];
   List<dynamic> globalChannelsJson = jsonObject['channels'];
   List<dynamic> globalZonesJson = jsonObject['zones'];

@@ -88,6 +88,7 @@ abstract class RadioType {
       c.power = power;
       return tmpc;
     }
+    return null;
   }
 }
 
