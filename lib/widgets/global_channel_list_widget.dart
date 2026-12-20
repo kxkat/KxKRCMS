@@ -43,14 +43,10 @@ class _GlobalChannelList extends State<GlobalChannelListWidget> {
             }
           })),
           TableWidget.cellText(c.rxFreq, () => showTextEditPopup(context, c, c.rxFreq, (t){
-            if (Channel.validateFreq(t)) {
               setState(() => c.rxFreq = t);
-            }
           })),
           TableWidget.cellText(c.txFreq, () => showTextEditPopup(context, c, c.txFreq, (t){
-            if (Channel.validateFreq(t)) {
               setState(() => c.txFreq = t);
-            }
           })),
           TableWidget.cellText(c.mode.name.toUpperCase()),
           TableWidget.cellText(c.rxSqlSig == null

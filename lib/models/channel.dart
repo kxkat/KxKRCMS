@@ -59,9 +59,13 @@ class Channel {
   String get name => _name;
   set name(String name) => _name = validateName(name) ?? _name;
   /// The receive frequency for the channel.
-  String rxFreq;
+  String _rxFreq;
+  String get rxFreq => _rxFreq;
+  set rxFreq(String freq) => _rxFreq = validateFreq(freq);
   /// The transmit frequency for the channel.
-  String txFreq;
+  String _txFreq;
+  String get txFreq => _txFreq;
+  set txFreq(String freq) => _txFreq = validateFreq(freq);
   /// The mode for the channel.
   ChannelMode mode;
   /// Any squelch signal to use for receiving.
@@ -86,20 +90,19 @@ class Channel {
     return null;
   }
 
-  static bool validateFreq(String freq) {
-    final regex = RegExp(r'^\d+\.\d{5}$');
-    if (!regex.hasMatch(freq)) {
-      return false;
-    }
+  static String validateFreq(String freq) {
     double? value = double.tryParse(freq);
-    return value != null && value > 0;
+    if (value == null || value < 0) {
+      return "0.00000";
+    }
+    return value.toStringAsFixed(5);
   }
 
   /// Constructor for a [Channel].
   Channel({
-    required this._name,
-    required this.rxFreq,
-    required this.txFreq,
+    required String name,
+    required String rxFreq,
+    required String txFreq,
     required this.mode,
     required this.rxSqlSig,
     required this.txSqlSig,
@@ -107,16 +110,21 @@ class Channel {
     required this.txEnable,
     required this.note,
     List<ChannelExtension>? extensions,
-  }) : extensions = extensions ?? [] {
-    _name = validateName(_name)??'';
+  }) :
+    extensions = extensions ?? [],
+    _name = validateName(name)??'',
+    _rxFreq = validateFreq(rxFreq),
+    _txFreq = validateFreq(txFreq)
+  {
+    _rxFreq = validateFreq(_rxFreq);
   }
 
   /// Returns a JSON-encodable map of the channel data.
   Map<String, dynamic> toJson() {
     return {
       'name': _name,
-      'rxFreq': rxFreq,
-      'txFreq': txFreq,
+      'rxFreq': _rxFreq,
+      'txFreq': _txFreq,
       'mode': mode.name,
       'rxSqlSig': rxSqlSig?.toJson(),
       'txSqlSig': txSqlSig?.toJson(),
@@ -146,8 +154,8 @@ class Channel {
   Channel clone() {
     return Channel(
       name: _name,
-      rxFreq: rxFreq,
-      txFreq: txFreq,
+      rxFreq: _rxFreq,
+      txFreq: _txFreq,
       mode: mode,
       rxSqlSig: rxSqlSig?.clone(),
       txSqlSig: txSqlSig?.clone(),
@@ -161,12 +169,12 @@ class Channel {
   bool operator ==(Object other) {
     if (other.runtimeType != Channel) return false;
     Channel otherChannel = other as Channel;
-    return otherChannel._name == _name && otherChannel.rxFreq == rxFreq;
+    return otherChannel._name == _name && otherChannel._rxFreq == _rxFreq;
   }
 
   /// Returns the hash code for the channel.
   @override
-  int get hashCode => (_name + rxFreq).hashCode;
+  int get hashCode => (_name + _rxFreq).hashCode;
 
 }
 
