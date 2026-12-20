@@ -55,7 +55,9 @@ class SqlSignal {
 /// A [Channel] contains all the data needed for the channel on the radio.
 class Channel {
   /// The name/display name of the channel.
-  String name;
+  String _name;
+  String get name => _name;
+  set name(String name) => _name = validateName(name) ?? _name;
   /// The receive frequency for the channel.
   String rxFreq;
   /// The transmit frequency for the channel.
@@ -75,9 +77,27 @@ class Channel {
   /// Extensions to be used for DMR, APRS, etc... depending on support.
   List<ChannelExtension> extensions;
 
+  static String? validateName(String name) {
+    String processed = name.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9\- ]'), '');
+    if (processed.length > 7) {
+      processed = processed.substring(0, 7);
+    }
+    if (processed.isNotEmpty) return processed;
+    return null;
+  }
+
+  static bool validateFreq(String freq) {
+    final regex = RegExp(r'^\d+\.\d{5}$');
+    if (!regex.hasMatch(freq)) {
+      return false;
+    }
+    double? value = double.tryParse(freq);
+    return value != null && value > 0;
+  }
+
   /// Constructor for a [Channel].
   Channel({
-    required this.name,
+    required this._name,
     required this.rxFreq,
     required this.txFreq,
     required this.mode,
@@ -88,13 +108,13 @@ class Channel {
     required this.note,
     List<ChannelExtension>? extensions,
   }) : extensions = extensions ?? [] {
-    if (name.length > 7) name = name.substring(0, 8);
+    _name = validateName(_name)??'';
   }
 
   /// Returns a JSON-encodable map of the channel data.
   Map<String, dynamic> toJson() {
     return {
-      'name': name,
+      'name': _name,
       'rxFreq': rxFreq,
       'txFreq': txFreq,
       'mode': mode.name,
@@ -119,12 +139,13 @@ class Channel {
       power: json['power'],
       txEnable: json['txEnable'],
       note: json['note'],
+      extensions: [ for (var e in json['extensions']) ChannelExtension.fromJson(e) ],
     );
   }
 
   Channel clone() {
     return Channel(
-      name: name,
+      name: _name,
       rxFreq: rxFreq,
       txFreq: txFreq,
       mode: mode,
@@ -140,12 +161,12 @@ class Channel {
   bool operator ==(Object other) {
     if (other.runtimeType != Channel) return false;
     Channel otherChannel = other as Channel;
-    return otherChannel.name == name && otherChannel.rxFreq == rxFreq;
+    return otherChannel._name == _name && otherChannel.rxFreq == rxFreq;
   }
 
   /// Returns the hash code for the channel.
   @override
-  int get hashCode => (name + rxFreq).hashCode;
+  int get hashCode => (_name + rxFreq).hashCode;
 
 }
 

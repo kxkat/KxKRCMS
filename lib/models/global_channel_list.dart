@@ -36,6 +36,13 @@ class GlobalChannelList {
     return channelList.indexOf(channel);
   }
 
+  bool containsChannelName(String name) {
+    for (Channel c in channelList) {
+      if (c.name == name) return true;
+    }
+    return false;
+  }
+
   /// Factory constructor to create a [GlobalChannelList] from a JSON list.
   factory GlobalChannelList.fromJson(List<dynamic> json) {
     List<Channel> cl = [];

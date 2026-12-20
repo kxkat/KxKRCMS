@@ -47,7 +47,7 @@ class _ManagementPageState extends State<ManagementPage> {
           body: GlobalChannelListWidget(),
           floatingActionButton: IconButton.filled(
             onPressed: () {
-              showAddEditChannel(context);
+              showAddEditChannel(context, null);
             },
             icon: Icon(Icons.add_box_outlined),
           ),

@@ -22,8 +22,17 @@ class TableWidget extends StatelessWidget {
   });
 
   /// Helper to build a standard text widget for table cells.
-  static Text cellText(String str) {
-    return Text(str, maxLines: 1, softWrap: false);
+  static Widget cellText(String str, [Function()? onPressed]) {
+    Widget child = Container(
+      padding: .all(5),
+      child: Text(str, maxLines: 1, softWrap: false));
+    if (onPressed == null) {
+      return child;
+    }
+    return GestureDetector(
+      onTap: onPressed,
+      child: child,
+    );
   }
 
   /// Helper to build a bold text widget for table headers.
@@ -48,27 +57,26 @@ class TableWidget extends StatelessWidget {
       ));
     }
 
-    // Build the body rows widgets.
-    List<List<Widget>> rowWidgets = [];
-    for (int i = 0; i < tableItems.length; i++) {
-      List<Widget> tempList = [];
-      for (int j = 0; j < tableItems[i].length && j < header.length && j < flex.length; j++) {
-        tempList.add(_buildCell(
-          context: context,
-          flex: flex[j],
-          child: tableItems[i][j]
-        ));
-      }
-      rowWidgets.add(tempList);
-    }
-
     return Column(children: [
       // Header Row
       Row(children: headerWidgets),
-      // Body Rows (Scrollable vertically if content overflows)
-      Expanded(child: SingleChildScrollView(child: Column(children: [
-        for (List<Widget> ws in rowWidgets) Row(children: ws)
-      ])))
+      // Body Rows (Optimized with ListView.builder for performance)
+      Expanded(
+        child: ListView.builder(
+          itemCount: tableItems.length,
+          itemBuilder: (context, index) {
+            List<Widget> rowWidgets = [];
+            for (int j = 0; j < tableItems[index].length && j < header.length && j < flex.length; j++) {
+              rowWidgets.add(_buildCell(
+                context: context,
+                flex: flex[j],
+                child: tableItems[index][j]
+              ));
+            }
+            return Row(children: rowWidgets);
+          },
+        ),
+      ),
     ]);
   }
 

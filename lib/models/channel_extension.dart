@@ -4,4 +4,5 @@
 /// DMR channels.
 abstract class ChannelExtension {
   Map<String, dynamic> toJson();
+  factory ChannelExtension.fromJson(Map<String, dynamic> json) => throw Error();
 }

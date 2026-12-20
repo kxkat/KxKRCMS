@@ -3,7 +3,7 @@ import '/models/channel.dart';
 
 List<Channel> testGlobalChannelList = [
   Channel(
-    name: "2m Call",
+    name: "2M CALL",
     rxFreq: "146.52000",
     txFreq: "146.52000",
     mode: ChannelMode.fm,
