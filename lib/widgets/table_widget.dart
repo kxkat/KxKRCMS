@@ -1,38 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 
+class CellData {
+  final String text;
+  final VoidCallback? onPressed;
+
+  CellData({required this.text, this.onPressed});
+}
+
 /// A widget that displays data in a tabular format with custom flex proportions for columns.
 ///
 /// It features a header row with bold text and a body that is horizontally scrollable
 /// within each cell if the content exceeds the available width.
-class TableWidget extends StatelessWidget {
+class TableWidget<T> extends StatelessWidget {
   /// The data to be displayed in the table body, where each inner list represents a row.
-  final List<List<Widget>> tableItems;
+  final List<T> tableItems;
 
   /// The labels for the header row.
-  final List<Widget> header;
+  final List<String> header;
 
   /// The flex factors for each column to control their relative widths.
   final List<int> flex;
+
+  final List<CellData> Function(T) rowBuilder;
 
   const TableWidget({
     super.key,
     required this.tableItems,
     required this.header,
     required this.flex,
+    required this.rowBuilder,
   });
 
   /// Helper to build a standard text widget for table cells.
-  static Widget cellText(String str, [Function()? onPressed]) {
-    Widget child = Container(
-      padding: .all(5),
-      child: Text(str, maxLines: 1, softWrap: false));
-    if (onPressed == null) {
-      return child;
-    }
-    return GestureDetector(
-      onTap: onPressed,
-      child: child,
-    );
+  static Widget cellText(String str) {
+    return Text(str, maxLines: 1, softWrap: false);
   }
 
   /// Helper to build a bold text widget for table headers.
@@ -53,7 +54,7 @@ class TableWidget extends StatelessWidget {
       headerWidgets.add(_buildCell(
         context: context,
         flex: flex[i],
-        child: header[i]
+        text: header[i]
       ));
     }
 
@@ -65,13 +66,10 @@ class TableWidget extends StatelessWidget {
         child: ListView.builder(
           itemCount: tableItems.length,
           itemBuilder: (context, index) {
+            List<CellData> rowData = rowBuilder(tableItems[index]);
             List<Widget> rowWidgets = [];
-            for (int j = 0; j < tableItems[index].length && j < header.length && j < flex.length; j++) {
-              rowWidgets.add(_buildCell(
-                context: context,
-                flex: flex[j],
-                child: tableItems[index][j]
-              ));
+            for (int i = 0; i < rowData.length; i++) {
+              rowWidgets.add(_buildCell(context: context, flex: flex[i], text: rowData[i].text, onPressed: rowData[i].onPressed));
             }
             return Row(children: rowWidgets);
           },
@@ -84,7 +82,8 @@ class TableWidget extends StatelessWidget {
   Widget _buildCell({
     required BuildContext context,
     required int flex,
-    required Widget child
+    required String text,
+    Function()? onPressed
   }) {
     BorderSide border = BorderSide(
       color: Theme.of(context).colorScheme.primary,
@@ -94,28 +93,42 @@ class TableWidget extends StatelessWidget {
       color: Theme.of(context).colorScheme.primary,
       width: 2,
     );
-    return Expanded(
-      flex: flex,
-      child: Container(
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 8,
-          vertical: 4,
-        ),
-        decoration: BoxDecoration(
-          border: Border(
-            left: border,
-            right: border,
-            bottom: borderBottom,
-          ),
-        ),
-        // SingleChildScrollView allows the text to be scrollable horizontally
-        // if it exceeds the width of the Expanded area.
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: child,
+
+    Widget cellContainer = Container(
+      alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 8,
+        vertical: 4,
+      ),
+      decoration: BoxDecoration(
+        border: Border(
+          left: border,
+          right: border,
+          bottom: borderBottom,
         ),
       ),
+      // SingleChildScrollView allows the text to be scrollable horizontally
+      // if it exceeds the width of the Expanded area.
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: TableWidget.cellText(text),
+      ),
+    );
+    
+    Widget cell;
+    if (onPressed == null) {
+      cell = cellContainer;
+    } else {
+      cell = GestureDetector(
+        onTap: onPressed,
+        behavior: HitTestBehavior.opaque,
+        child: cellContainer,
+      );
+    }
+    
+    return Expanded(
+      flex: flex,
+      child: cell
     );
   }
 }

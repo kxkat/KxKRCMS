@@ -15,23 +15,24 @@ class _GlobalChannelList extends State<GlobalZoneListWidget> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> header = [
-      TableWidget.cellTextHeader("ID"),
-      TableWidget.cellTextHeader("NAME"),
-      TableWidget.cellTextHeader("# CHANNELS"),
-      TableWidget.cellTextHeader("COMMENT"),
+    List<String> header = [
+      "ID",
+      "NAME",
+      "# CHANNELS",
+      "COMMENT",
     ];// TODO
     List<int> flex = [1, 2, 1, 4];
-    List<List<Widget>> tableItems = [];
-    for (Zone z in GlobalZoneList.get().zoneList) {
-      tableItems.add([
-        TableWidget.cellText((GlobalZoneList.get().getZoneIndex(z) + 1).toString()),
-        TableWidget.cellText(z.name),
-        TableWidget.cellText("${z.channels.length} / ${Zone.numChannels}"),
-        TableWidget.cellText(z.note),
-      ]);
-    }
 
-    return TableWidget(tableItems: tableItems, header: header, flex: flex);
+    return TableWidget<Zone>(
+      header: header,
+      flex: flex,
+      tableItems: GlobalZoneList.get().zoneList,
+      rowBuilder: (z) => [
+        CellData(text: (GlobalZoneList.get().getZoneIndex(z) + 1).toString()),
+        CellData(text: z.name),
+        CellData(text: "${z.channels.length} / ${Zone.numChannels}"),
+        CellData(text: z.note),
+      ]
+    );
   }
 }
