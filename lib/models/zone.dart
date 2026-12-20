@@ -48,7 +48,7 @@ class Zone {
   factory Zone.fromJson(Map<String, dynamic> json) {
     return Zone(
       name: json['name'],
-      channels: json['channels'],
+      channels: [ for (int c in json['channels']) GlobalChannelList.get().channelList[c] ],
       note: json['note']
     );
   }

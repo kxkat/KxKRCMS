@@ -1,4 +1,5 @@
 import 'package:kittkatflutterlibrary/kittkatflutterlibrary.dart';
+import 'package:kxkrcms/utility/save_load.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/pages/management_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,6 +55,8 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: .center,
           children: [
             ElevatedButton(onPressed: () => Navigator.push(context, genRoute(ManagementPage())), child: Text(AppLocalizations.of(context)!.btnManageView)),
+            ElevatedButton(onPressed: () => saveToFile(), child: Text(AppLocalizations.of(context)!.btnSaveToFile)),
+            ElevatedButton(onPressed: () => loadFromFile().then((value) => setState((){})), child: Text(AppLocalizations.of(context)!.btnLoadFromFile)),
             const Text('You have pushed the button this many times:'),
           ],
         ),

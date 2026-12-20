@@ -9,6 +9,10 @@ class GlobalRadioList {
 
   static GlobalRadioList? _globalRadioList;
 
+  static void set(List<RadioUnit> radios) {
+    GlobalRadioList.get().radioList = radios;
+  }
+
   static GlobalRadioList get() {
     // _globalRadioList ??= GlobalRadioList(radioList: []);
     _globalRadioList ??= GlobalRadioList(radioList: testGlobalRadioList);

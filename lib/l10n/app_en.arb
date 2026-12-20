@@ -2,6 +2,8 @@
   "@@locale": "en",
   "title": "KxKRCMS",
   "btnManageView": "Manage System",
+  "btnSaveToFile": "Save to File",
+  "btnLoadFromFile": "Load from File",
   "btnManageChannels": "Manage Channels",
   "btnManageZones": "Manage Zones",
   "btnManageRadios": "Manage Radios",

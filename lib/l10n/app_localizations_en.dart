@@ -16,6 +16,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btnManageView => 'Manage System';
 
   @override
+  String get btnSaveToFile => 'Save to File';
+
+  @override
+  String get btnLoadFromFile => 'Load from File';
+
+  @override
   String get btnManageChannels => 'Manage Channels';
 
   @override

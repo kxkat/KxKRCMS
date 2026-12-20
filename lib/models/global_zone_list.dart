@@ -10,6 +10,10 @@ class GlobalZoneList {
 
   static GlobalZoneList? _globalZoneList;
 
+  static void set(List<Zone> zones) {
+    GlobalZoneList.get().zoneList = zones;
+  }
+
   static GlobalZoneList get() {
     // _globalZoneList ??= GlobalZoneList(zoneList: []);
     _globalZoneList ??= GlobalZoneList(zoneList: testGlobalZoneList);

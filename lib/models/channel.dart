@@ -6,8 +6,11 @@ enum ChannelMode {
   fm,
   /// Narrowband Frequency Modulation.
   nfm,
+  /// Amplitude Modulation
   am,
+  /// Upper Side Band
   usb,
+  /// Lower Side Band
   lsb,
 }
 
@@ -29,6 +32,20 @@ class SqlSignal {
   String value;
 
   SqlSignal({required this.type, required this.value});
+
+  Map<String, String> toJson() {
+    return {
+      'type': type.name,
+      'value': value,
+    };
+  }
+
+  factory SqlSignal.fromJson(Map<String, dynamic> json) {
+    return SqlSignal(
+      type: SqlSignalType.values.asNameMap()[json['type']]!,
+      value: json['value']
+    );
+  }
 }
 
 /// A [Channel] contains all the data needed for the channel on the radio.
@@ -77,8 +94,8 @@ class Channel {
       'rxFreq': rxFreq,
       'txFreq': txFreq,
       'mode': mode.name,
-      'rxSqlSig': rxSqlSig,
-      'txSqlSig': txSqlSig,
+      'rxSqlSig': rxSqlSig?.toJson(),
+      'txSqlSig': txSqlSig?.toJson(),
       'power': power,
       'txEnable': txEnable,
       'note': note,
@@ -92,9 +109,9 @@ class Channel {
       name: json['name'],
       rxFreq: json['rxFreq'],
       txFreq: json['txFreq'],
-      mode: json['mode'],
-      rxSqlSig: json['rxSqlSig'],
-      txSqlSig: json['txSqlSig'],
+      mode: ChannelMode.values.asNameMap()[json['mode']]!,
+      rxSqlSig: json['rxSqlSig'] == null? null : SqlSignal.fromJson(json['rxSqlSig']),
+      txSqlSig: json['txSqlSig'] == null? null : SqlSignal.fromJson(json['txSqlSig']),
       power: json['power'],
       txEnable: json['txEnable'],
       note: json['note'],

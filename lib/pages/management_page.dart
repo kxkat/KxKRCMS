@@ -5,19 +5,11 @@ import 'package:kxkrcms/widgets/global_zone_list_widget.dart';
 import 'package:kxkrcms/widgets/global_radio_list_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Represents the different types of views available in the management interface.
-enum ManagementViewType {
-  channel,
-  /// The view for managing geographical or logical zones.
-  zone,
-  /// The view for managing individual radio units.
-  radio
-}
-
 /// A widget that provides a management interface for channels, zones, and radios.
 ///
 /// This page displays a set of navigation tabs that allow users to switch between
-/// different management modules.
+/// different management modules. It uses a [DefaultTabController] to manage the
+/// state of the [TabBar] and [TabBarView].
 class ManagementPage extends StatefulWidget {
   /// Creates a [ManagementPage] widget.
   const ManagementPage({super.key});
@@ -32,36 +24,73 @@ class _ManagementPageState extends State<ManagementPage> {
   /// Builds the widget tree for the [ManagementPage].
   @override
   Widget build(BuildContext context) {
+    /// Builds the [TabBar] widget with navigation tabs for channels, zones, and radios.
+    var tabBar = TabBar(
+      indicatorSize: .tab,
+      indicatorColor: Theme.of(context).cardColor,
+      indicatorWeight: 2,
+      tabs: [
+        Tab(icon: Text(AppLocalizations.of(context)!.btnManageChannels)),
+        Tab(icon: Text(AppLocalizations.of(context)!.btnManageZones)),
+        Tab(icon: Text(AppLocalizations.of(context)!.btnManageRadios)),
+      ]
+    );
+    /// Builds the [TabBarView] widget containing the content for each tab.
+    /// Each tab view is wrapped in its own [Scaffold] to provide individual
+    /// floating action buttons.
+    var tabBarView = TabBarView(
+      physics: const NeverScrollableScrollPhysics(),
+      children: [
+        /// The page and add button for channels
+        Scaffold(
+          body: GlobalChannelListWidget(),
+          floatingActionButton: IconButton.filled(
+            onPressed: () {
+              print("A");
+            },
+            icon: Icon(Icons.add_box_outlined),
+          ),
+        ),
+        /// The page and add button for zones
+        Scaffold(
+          body: GlobalZoneListWidget(),
+          floatingActionButton: IconButton.filled(
+            onPressed: () {
+              print("B");
+            },
+            icon: Icon(Icons.add_box_outlined),
+          ),
+        ),
+        /// The page and add button for radios
+        Scaffold(
+          body: GlobalRadioListWidget(),
+          floatingActionButton: IconButton.filled(
+            onPressed: () {
+              print("C");
+            },
+            icon: Icon(Icons.add_box_outlined),
+          ),
+        ),
+      ],
+    );
+    /// Combines the [TabBar] and [TabBarView] into a single layout managed
+    /// by a [DefaultTabController].
+    Widget tabController = DefaultTabController(
+      length: 3,
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          tabBar,
+          Expanded(child: tabBarView),
+        ],
+      ),
+    );
     return Scaffold(
       /// The top application bar.
       appBar: appBar(context),
-      /// A horizontal row of buttons used to navigate between management views.
-      body: DefaultTabController(
-        length: ManagementViewType.values.length,
-        child: Column(
-          mainAxisSize: .min,
-          children: [
-            TabBar(
-              indicatorSize: .tab,
-              indicatorColor: Theme.of(context).cardColor,
-              indicatorWeight: 2,
-              tabs: [
-                Tab(icon: Text(AppLocalizations.of(context)!.btnManageChannels)),
-                Tab(icon: Text(AppLocalizations.of(context)!.btnManageZones)),
-                Tab(icon: Text(AppLocalizations.of(context)!.btnManageRadios)),
-              ]
-            ),
-            Expanded(child: TabBarView(
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                GlobalChannelListWidget(),
-                GlobalZoneListWidget(),
-                GlobalRadioListWidget(),
-              ]
-            ))
-          ],
-        )
-      ),
+      /// The main body containing the tabbed navigation interface.
+      body: tabController,
     );
   }
 }
+

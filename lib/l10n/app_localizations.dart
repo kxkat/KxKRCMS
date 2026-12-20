@@ -103,6 +103,18 @@ abstract class AppLocalizations {
   /// **'Manage System'**
   String get btnManageView;
 
+  /// No description provided for @btnSaveToFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to File'**
+  String get btnSaveToFile;
+
+  /// No description provided for @btnLoadFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Load from File'**
+  String get btnLoadFromFile;
+
   /// No description provided for @btnManageChannels.
   ///
   /// In en, this message translates to:

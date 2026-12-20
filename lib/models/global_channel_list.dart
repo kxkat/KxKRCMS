@@ -10,6 +10,10 @@ class GlobalChannelList {
 
   static GlobalChannelList? _globalChannelList;
 
+  static void set(List<Channel> channels) {
+    GlobalChannelList.get().channelList = channels;
+  }
+
   static GlobalChannelList get() {
     // _globalChannelList ??= GlobalChannelList(channelList: []);
     _globalChannelList ??= GlobalChannelList(channelList: testGlobalChannelList);
