@@ -16,8 +16,8 @@ void showSelectionPopup(
           for (String s in options) MaterialButton(
             child: Text(s),
             onPressed: () {
-              onSave(s);
               Navigator.of(context).pop();
+              onSave(s);
             },
           ),
         ]),

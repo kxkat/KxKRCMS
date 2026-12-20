@@ -25,6 +25,12 @@ class GlobalRadioList {
   /// Creates a [GlobalRadioList] instance.
   new({required this.radioList});
 
+  bool addRadio(RadioUnit radio) {
+    if (containsRadioName(radio.name)) return false;
+    radioList.add(radio);
+    return true;
+  }
+
   /// Removes a specific [zone] from the list.
   void delete(RadioUnit zone) {
     radioList.remove(zone);

@@ -22,8 +22,8 @@ void showConfirmPopup(
           MaterialButton(
             child: Text(AppLocalizations.of(context)!.btnConfirm),
             onPressed: () {
-              onConfirm();
               Navigator.of(context).pop();
+              onConfirm();
             },
           ),
         ],

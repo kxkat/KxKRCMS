@@ -28,6 +28,11 @@ class GlobalZoneList {
   /// Creates a [GlobalZoneList] instance.
   new({required this.zoneList});
 
+  bool addZone(Zone zone) {
+    if (containsZoneName(zone.name)) return false;
+    zoneList.add(zone);
+    return true;
+  }
   /// Removes a specific [zone] from the list.
   void delete(Zone zone) {
     zoneList.remove(zone);

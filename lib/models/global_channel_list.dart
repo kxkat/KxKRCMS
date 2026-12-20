@@ -22,17 +22,17 @@ class GlobalChannelList {
     return _globalChannelList!;
   }
 
-  bool addChannel(Channel channel) {
-    if (containsChannelName(channel.name)) return false;
-    channelList.add(channel);
-    return true;
-  }
-
   /// The list of all channels.
   List<Channel> channelList;
 
   /// Creates a [GlobalChannelList] instance.
   new({required this.channelList});
+
+  bool addChannel(Channel channel) {
+    if (containsChannelName(channel.name)) return false;
+    channelList.add(channel);
+    return true;
+  }
 
   /// Removes a specific [channel] from the list.
   void delete(Channel channel) {

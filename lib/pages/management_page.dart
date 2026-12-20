@@ -1,10 +1,17 @@
+import 'package:kxkrcms/builtin/radios/baofeng_uv5r.dart';
+import 'package:kxkrcms/builtin/radios/radio_type_map.dart';
 import 'package:kxkrcms/l10n/app_localizations.dart';
 import 'package:kxkrcms/models/channel.dart';
 import 'package:kxkrcms/models/global_channel_list.dart';
+import 'package:kxkrcms/models/global_radio_list.dart';
+import 'package:kxkrcms/models/global_zone_list.dart';
+import 'package:kxkrcms/models/radio_unit.dart';
+import 'package:kxkrcms/models/zone.dart';
 import 'package:kxkrcms/widgets/app_bar.dart';
 import 'package:kxkrcms/widgets/global_channel_list_widget.dart';
 import 'package:kxkrcms/widgets/global_zone_list_widget.dart';
 import 'package:kxkrcms/widgets/global_radio_list_widget.dart';
+import 'package:kxkrcms/widgets/selection_popup.dart';
 import 'package:kxkrcms/widgets/text_edit_popup.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,6 +31,15 @@ class ManagementPage extends StatefulWidget {
 
 /// The state for the [ManagementPage] widget.
 class _ManagementPageState extends State<ManagementPage> {
+
+  Widget channelTab = SizedBox();
+
+  @override
+  void initState() {
+    channelTab = GlobalZoneListWidget();
+    super.initState();
+  }
+
   /// Builds the widget tree for the [ManagementPage].
   @override
   Widget build(BuildContext context) {
@@ -75,10 +91,23 @@ class _ManagementPageState extends State<ManagementPage> {
         ),
         /// The page and add button for zones
         Scaffold(
-          body: GlobalZoneListWidget(),
+          body: channelTab,
           floatingActionButton: IconButton.filled(
             onPressed: () {
-              print("B");
+              showTextEditPopup(
+                context,
+                AppLocalizations.of(context)!.pptSetZoneName,
+                '',
+                (n) {
+                  String? name = n;
+                  if (name == null || GlobalZoneList.get().containsZoneName(name)) return;
+                  setState(() => GlobalZoneList.get().addZone(Zone(
+                    name: name,
+                    channels: [],
+                    note: 'A new zone' // TODO
+                  )));
+                },
+              );
             },
             icon: Icon(Icons.add_box_outlined),
           ),
@@ -88,7 +117,30 @@ class _ManagementPageState extends State<ManagementPage> {
           body: GlobalRadioListWidget(),
           floatingActionButton: IconButton.filled(
             onPressed: () {
-              print("C");
+              showTextEditPopup(
+                context,
+                AppLocalizations.of(context)!.pptSetRadioName,
+                '',
+                (n) {
+                  String? name = n;
+                  if (name == null || GlobalRadioList.get().containsRadioName(name)) return;
+                  RadioUnit ru = RadioUnit(
+                    name: name,
+                    type: BaofengUV5R(),
+                    zones: [],
+                    note: 'A new Radio' // TODO
+                  );
+                  showSelectionPopup(
+                    context,
+                    AppLocalizations.of(context)!.pptSetRadioName,
+                    radioTypeMap.keys.toList(),
+                    (o) {
+                      ru.type = radioTypeMap[o]!;
+                      setState(() => GlobalRadioList.get().addRadio(ru));
+                    }
+                  );
+                },
+              );
             },
             icon: Icon(Icons.add_box_outlined),
           ),

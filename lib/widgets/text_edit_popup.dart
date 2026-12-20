@@ -32,8 +32,8 @@ void showTextEditPopup(
           MaterialButton(
             child: Text(AppLocalizations.of(context)!.btnSave),
             onPressed: () {
-              onSave(text);
               Navigator.of(context).pop();
+              onSave(text);
             },
           ),
         ],
