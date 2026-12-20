@@ -1,6 +1,8 @@
 import 'dart:js_interop';
 import 'package:web/web.dart' as web;
 
+/// This content was written by ChatGPT
+/// (bacuase I was having a lot of trouble figuring out how to do this)
 class WebExitWarning {
   static JSFunction? _handler;
 
