@@ -7,7 +7,7 @@ void showTextEditPopup(
   String? initialValue,
   Function(String) onSave,
 ) {
-  String text = "";
+  String text = initialValue??'';
   var focusNode = FocusNode();
   Widget textField = TextFormField(
     initialValue: initialValue,
