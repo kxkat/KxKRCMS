@@ -19,10 +19,10 @@ jobs:
           flutter-version: '3.x'  # Change this to your desired Flutter version
 
       - name: Build Flutter web app
-        run: flutter build web
+        run: flutter build web --base-href "/KxKRCMS/"
 
-      - name: Add CNAME file for custom domain
-        run: echo "kxkrcms-preview.kittkat.xyz" > ./build/web/CNAME
+      # - name: Add CNAME file for custom domain
+      #   run: echo "kxkrcms-preview.kittkat.xyz" > ./build/web/CNAME
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
