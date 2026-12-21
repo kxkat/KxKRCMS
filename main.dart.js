@@ -80733,7 +80733,7 @@ p=this.r.UG()
 o=A.Ic(q.a)
 p.a=o==null?p.a:o
 a0.push(p)
-for(o=q.b,n=o.length,m=0,l=0;l<o.length;o.length===n||(0,A.q)(o),++l){a0.push(o[l]);++m}while(m<25){a0.push(null);++m}}for(k="Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE\n",j=0;j<a0.length;++j){i=a0[j]
+for(o=q.b,n=o.length,m=0,l=0;l<o.length;o.length===n||(0,A.q)(o),++l){a0.push(o[l]);++m}while(m<24){a0.push(null);++m}}for(k="Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE\n",j=0;j<a0.length;++j){i=a0[j]
 if(i==null)continue
 if(!i.w)h="off"
 else if(A.fb(i.c)>A.fb(i.b))h="+"
@@ -80885,12 +80885,16 @@ A.tK.prototype={}
 A.tJ.prototype={}
 A.ml.prototype={
 as_(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e
-for(s=this.d,r=this.e,q=!1,p=!1,o=0,n=0;n<2;++n){m=s[n]
-l=m.a
-if(A.fb(a.c)>A.fb(l)&&A.fb(a.c)<A.fb(m.b))for(k=m.c,j=a.d,i=a.r,h=0;h<2;++h)if(j===k[h]){for(g=0;g<2;++g){f=r[g].b
-if(i>=f&&f>=o)o=f}q=!0}if(A.fb(a.b)>A.fb(l)&&A.fb(a.b)<A.fb(m.b))for(l=m.c,k=a.d,h=0;h<2;++h)if(k===l[h])p=!0}if(p&&q){e=a.UG()
-a.r=o
-return e}return null}}
+a=a.UG()
+s=this.e
+r=B.c.gZ(s).b
+for(q=this.d,p=!1,o=!1,n=0,m=0;m<2;++m){l=q[m]
+k=l.a
+if(A.fb(a.c)>A.fb(k)&&A.fb(a.c)<A.fb(l.b))for(j=l.c,i=a.d,h=a.r,g=0;g<2;++g)if(i===j[g]){for(f=0;f<2;++f){e=s[f].b
+if(h>=e&&e>=n)n=e
+if(e<r)r=e}p=!0}if(A.fb(a.b)>A.fb(k)&&A.fb(a.b)<A.fb(l.b))for(k=l.c,j=a.d,g=0;g<2;++g)if(j===k[g])o=!0}if(o&&p){a.r=n
+if(n===0){a.r=r
+a.w=!1}return a}return null}}
 A.mm.prototype={
 as0(){var s,r,q,p,o,n,m,l,k,j,i,h,g=A.b([],t.e4)
 for(s=this.c,r=s.length,q=t.G,p=0;p<s.length;s.length===r||(0,A.q)(s),++p){o=s[p]
