@@ -44,7 +44,7 @@ abstract class ChirpExportInterface extends RadioType {
         zChannelCount++;
       }
       // Fill remaining slots in the zone to reach maxSize to maintain structure
-      while (zChannelCount < Zone.maxSize) {
+      while (zChannelCount < Zone.numChannels) {
         radioChannels.add(null);
         zChannelCount++;
       }

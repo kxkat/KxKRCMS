@@ -62,9 +62,11 @@ abstract class RadioType {
   List<ExportableContent> exportFiles(String name, List<Zone> zones){ return []; }
 
   Channel? validateChannel(Channel c) {
+    c = c.clone();
     bool isValidTx = false;
     bool isValidRx = false;
     double power = 0;
+    double powerLow = powerLevels.first.power;
 
     for (RadioTypeFreqs rf in frequencies) {
       if (double.parse(c.txFreq) > double.parse(rf.low) && double.parse(c.txFreq) < double.parse(rf.high)) {
@@ -73,6 +75,7 @@ abstract class RadioType {
             isValidTx = true;
             for (RadioTemplatePowerLevel p in powerLevels) {
               if (c.power >= p.power && p.power >= power) power = p.power;
+              if (p.power < powerLow) powerLow = p.power;
             }
           }
         }
@@ -84,9 +87,12 @@ abstract class RadioType {
       }
     }
     if (isValidRx && isValidTx) {
-      Channel tmpc = c.clone();
       c.power = power;
-      return tmpc;
+      if (power == 0) {
+        c.power = powerLow;
+        c.txEnable = false;
+      }
+      return c;
     }
     return null;
   }
