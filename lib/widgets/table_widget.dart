@@ -59,9 +59,7 @@ class TableWidget<T> extends StatelessWidget {
     }
 
     return Column(children: [
-      // Header Row
-      Row(children: headerWidgets),
-      // Body Rows (Optimized with ListView.builder for performance)
+      Material(color: Theme.of(context).highlightColor, child: Row(children: headerWidgets)),
       Expanded(
         child: ListView.builder(
           itemCount: tableItems.length,
@@ -71,7 +69,9 @@ class TableWidget<T> extends StatelessWidget {
             for (int i = 0; i < rowData.length; i++) {
               rowWidgets.add(_buildCell(context: context, flex: flex[i], text: rowData[i].text, onPressed: rowData[i].onPressed));
             }
-            return Row(children: rowWidgets);
+            return Material(
+              color: index % 2 == 0? Theme.of(context).canvasColor : Theme.of(context).hoverColor,
+              child: InkWell(onTap: (){}, hoverColor: Theme.of(context).highlightColor, child: Row(children: rowWidgets)));
           },
         ),
       ),
@@ -86,11 +86,11 @@ class TableWidget<T> extends StatelessWidget {
     Function()? onPressed
   }) {
     BorderSide border = BorderSide(
-      color: Theme.of(context).colorScheme.primary,
+      color: Theme.of(context).colorScheme.onSecondaryFixedVariant,
       width: 1,
     );
     BorderSide borderBottom = BorderSide(
-      color: Theme.of(context).colorScheme.primary,
+      color: Theme.of(context).colorScheme.onSecondaryFixedVariant,
       width: 2,
     );
 
